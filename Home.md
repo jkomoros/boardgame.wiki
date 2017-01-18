@@ -48,4 +48,11 @@ type JSONUserState interface {
 
 //A utility function takes an interface{} that implements JSON, then for each property uses reflection to read back struct tags about how to summarize it and then applies that transformation.
 
+
+type GameMove interface {
+  IsLegal(state interface{})
+  //It's kind of unfortunate that we need to have all of this type conversion in each method in order to satisfy the generalized interface definitions...
+  Apply(state interface{})
+}
+
 ```
