@@ -39,6 +39,13 @@ func (f *PopFourGameState) GameMasterState() *PopFourGameMasterState {
  //call f.GameState.StateForUser(0).(*PopFourGameMasterState)
 }
 
+type JSONUserState interface {
+  //The full JSON State represented by this object
+  JSON() []byte
+  //The JSON that has been sanitized: fields omitted, converted to just count, items with data replaced with just a unique string (e.g. cards in a users hand where others can see when they are reordered but not what they contain)
+  SanitizedJSON() []byte
+}
 
+//A utility function takes an interface{} that implements JSON, then for each property uses reflection to read back struct tags about how to summarize it and then applies that transformation.
 
 ```
