@@ -14,6 +14,6 @@ We have to reason about game states when multiple people can make moves in a rou
 
 The way to get them to wait while you animate is that there is a queue of moves to apply. The server says when there are more to fetch, and you get them and bbring them to the clientside queue. You then apply them in order, and some of them have waiting (meanwhile other moves might have happened and you're fetching them into the queue). When you make a queue it goes into the waiting queue clientside (and waiting state, which might differ for different moves). When the server says here's a new move and we realize it's one of ours (in waiting), we remove the item from waiting and either commit or reject it.
 
-Will likely want to investigate operational transform.
+Will likely want to investigate operational transform. Investigated it, and I don't think it works, because fundamentally no client knows which moves to apply when.
 
 How actually to do an object hierarchy in Go that is reasonable and factors out a reasonable amount of logic is unclear.
