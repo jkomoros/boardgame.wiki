@@ -16,4 +16,4 @@ The way to get them to wait while you animate is that there is a queue of moves 
 
 Will likely want to investigate operational transform. Investigated it, and I don't think it works, because fundamentally no client knows which moves to apply when.
 
-How actually to do an object hierarchy in Go that is reasonable and factors out a reasonable amount of logic is unclear.
+How actually to do an object hierarchy in Go that is reasonable and factors out a reasonable amount of logic is unclear. Will likely rely on reflection and struct tags.
