@@ -27,7 +27,7 @@ type User struct {
 }
 
 type GameState struct {
-  CurrentUser
+  CurrentUser int
   UserStates []interface{}
 }
 
