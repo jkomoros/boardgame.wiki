@@ -60,3 +60,24 @@ type GameMove interface {
 Notion of Decks and Stacks. 
 
 Decks are the set of all types of card. There are static for a given game, in the config file. (What about things like Cards Against Humanity where there are write-in cards?). Decks are broken into Stacks, which are ordered subsets of cards from that deck. The union of all Stacks from a given deck must be the entire deck, and moving cards between stacks should be done with well-tested helper methods to ensure this invariant is held. Stacks are owned by players--either GameMaster, or individual players, and the stack visibility is controlled based on the normal sanitizing properties of UserStates. (one hard thing is if there is a stack in a user's hand where some are visible to others and some arent, and they're interleaved)
+
+
+```
+type UserState interface {
+  PropertyNames() []string  
+  GetProperty(name string) {}interface
+  SetProperty(name string, val {}interface) error
+  StackPropertyNames() []string (list of all names that would give you something with GetStack()
+  GetStack(name) Stack
+  //These likely should be private (would that work across lib boundaries?) to enforce that you should use library methods to SwapCards position within stacks or MoveCards between stacks
+  AddToStack(position int, Card)
+  RemoveFromStack(position int) Card
+  BoolPropertyNames() []string
+  GetBool(name)
+  SetBool(name string, val bool)
+  //Repeat the last three for Int, Float, and String, probably something about DIce
+  PropertyACL(name string) propertyACL
+}
+```
+
+UserStates could choose to store these things in specific slots in a struct (perhaps storing config in struct tags, or just in generic maps).
