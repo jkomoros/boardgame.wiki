@@ -35,8 +35,8 @@ type PopFourGameState struct {
   GameState
 }
 
-func (f *PopFourGameState) GameMasterState() PopFourGameMasterState {
- //call f.GameState.StateForUser(PopFourGameMasterState)
+func (f *PopFourGameState) GameMasterState() *PopFourGameMasterState {
+ //call f.GameState.StateForUser(0).(*PopFourGameMasterState)
 }
 
 
