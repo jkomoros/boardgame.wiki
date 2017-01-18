@@ -17,3 +17,28 @@ The way to get them to wait while you animate is that there is a queue of moves 
 Will likely want to investigate operational transform. Investigated it, and I don't think it works, because fundamentally no client knows which moves to apply when.
 
 How actually to do an object hierarchy in Go that is reasonable and factors out a reasonable amount of logic is unclear. Will likely rely on reflection and struct tags.
+
+
+```
+type User struct {
+  //0 is reserved for GameMaster
+  Index int
+  DisplayName string
+}
+
+type GameState struct {
+  CurrentUser
+  UserStates []interface{}
+}
+
+type PopFourGameState struct {
+  GameState
+}
+
+func (f *PopFourGameState) GameMasterState() PopFourGameMasterState {
+ //call f.GameState.StateForUser(PopFourGameMasterState)
+}
+
+
+
+```
