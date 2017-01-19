@@ -28,6 +28,14 @@ In Mysterium, one (or possibly two) players are the ghost, and all others are th
 
 This gets at the fact that different users may have different structs representing their game states. The roles are very different, but are fixed for the life of the game.
 
+## Mysterium Timer
+
+In mysterium, after all of the clues are given by the ghost in a round, a timer is started. When that timer is up (or all non-ghost players assert that they are done), we advance to the next round.
+
+This is challenging because it's a move that should be auto-applied at some point in the future.
+
+Related: in that case does the countdown timer get included in state? Or does every client count, too? And if the number of seconds remaining is part of the state, how do we ensure that we only tick it once a second?
+
 ## House on Haunted Hill
 
 In House on Haunted Hill, all players start off with the same basic rules. However, at some point in the middle of the game, one of the characters will turn into a demon, at which point their rules will drastically change compared to other users. (That game also has ~30 different demon rulesets that could be triggered, but that's not challenging to handle.) 
