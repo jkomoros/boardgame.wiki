@@ -35,6 +35,8 @@ After a game is initialized, the only way to make modifications to the state is 
 
 _TODO: in cases where there are not rounds, but any user may draw a card, the move should not just say which slot to draw from, but "user 1 draws the card from slot 5, which we expect to have value ace of hearts" to make sure that another user doesn't sneak in before them and grab the card they wanted, and they end up drawing the wrong card._
 
+_TODO: moves have some properties that have different visibility. For example, a "deal card from deck" has the player the card is going to, but doesn' thave the actual card that is drawn until the card is actually drawn--and then it is only visible to that one user._
+
 A move has a `legal` method, which returns true if it is legal to apply it at the given game state. For example, a move to draw a card from the draw deck into the current player's hand will only allow the move to apply if the target user is the current user, they are in that phase of their turn, and the draw deck is not empty. This method is important not just for sanity checking, but because a user may have 'proposed' a move when the state was different, and we need to see if it is still legal.
 
 If a move is legal, it is applied. It makes a series of changes to the game state in one transaction, either all or none, and makes sure that state is saved to the database.
