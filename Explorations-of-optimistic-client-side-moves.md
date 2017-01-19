@@ -30,3 +30,9 @@ For example, if you have a move that is only legal if the current player is play
 
 LikelyLegal and MakeMove are the implementations cross-compiled to JS via gopherjs. 
 
+... Wait, in some cases Legal relies on state that *could* be hidden, but might not be to this user. If the Legal calculation took dependencies of properties it needed, and we could reason about those legality states, we might be able to do the most we could client-side.
+
+So maybe the pattern is: the Legal check is one check. It describes the properties it needs access to. At call time we prepare a dict with all of the dependencies, flagging ones where we can only give a sanitized version. On the server, it never gets a sanitized version, so it is always the correct value. Client-side in some cases, it will only get a sanitized view of a property it needs--but in those cases, if any value is not fully available, the semantics are understood to be LikelyTrue--that is, no false-negatives, maybe false-positives.
+
+Tooling would help here, to make sure that we know when the Legal check might end up in a state where important state won't be visible.
+
