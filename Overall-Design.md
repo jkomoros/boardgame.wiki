@@ -92,14 +92,32 @@ Each Stack is owned by precisely one UserState object. Many stacks are owned by 
 
 _TODO: is there a case where the static state of a component would be invisible but the dynamic would be visible, or vice versa? Like a game where players change the orientation of cards in their hands to signal a state to other players without revealing which card it is_
 
-
-
 # Client-side architecture
+
+## General architecture
+
+The server is always caonical. In the worst case scenario, the client simply asks for a refresh to get back to a known good state.
+
+That said, we also strive to make dynamic changes and animations locally and minimize refreshes.
+
+## Views
+
+The client is responsible for taking the GameState (which represents all semantically relevant state) and rendering it in a view. As a general rule, X/Y coordinates are _not_ part of the state--unless their precise position is semantically relevant. (It is far better to have a component be 'owned' by a specific Stack, which then sets its precise X/Y.) 
+
+## Applying moves
+
+The server is always canonical with regard to the current state of the game. However, it would be annoying if, as a user, you did a move and then the UI didn't update until after the server applied the move and gave the new state to the client which was then re-rendered anew. (To say nothing of how jarring that would be if the precise X/Y positions of components were not deterministic given which stack and stack position they were in.)
+
+When a user proposes a move, a client-side move object is created. That is then serialized and sent to the server, which then waits for confirmation (actually not really--more on that later). The server receives the move and puts it in the PendingMove queue. At some point (hopefully soon) 
+
+_TODO: how much should Stacks in models be responsible for positioning components they own?_
+_TODO: use React?_
+
 
 _TODO: login state, chat, etc_
 
 _TODO: talk about animations with pregnant pauses_ 
 _TODO: talk about proposed moves that aren't yet confirmed and temporary UI_
-_TODO: use React?_
+
 
 #Go implementation patterns
