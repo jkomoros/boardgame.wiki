@@ -40,3 +40,5 @@ ideally the way the dependency description works is we describe the User.Propert
 
 _TODO: even if we do a User.Property.Filter thing, how do we specify the right user? Obviously GameMaster is easy--it's just user 0. But then we'd need maybe something like GameMaster, Me, Others. But what about games like Mysterium Ghost mode where some of the logic would be tied to not User #2 or "not me" but "user who is ghost, whether or not it is me"? Perhaps by allowing users to have names, and allowing speicifying users by index, name, or me/not-me would be enough._
 
+Note that some moves have private info only visible to one user (like draw-top-card where only the user who drew the card knows what the card's value is). 
+
