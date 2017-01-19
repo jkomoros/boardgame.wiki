@@ -39,6 +39,8 @@ If a move is legal, it is applied. It makes a series of changes to the game stat
 
 Moves should be the smallest unit where we know that all of the actions will definitely apply. For example, if a common action is for a user to draw 3 cards from the top of the deck, if we had a DRAW_3_CARDS action, we could run into a situation where there are only two cards left to draw, at which point the discard must be shuffled into the draw deck, at which point the last card can be drawn. The better way is to represent it as DRAW_CARD which draws one card, and decrements a cardsAllowedToDrawThisTurn on the user object by one at the same time.
 
+Once a move is applied, the version of the gamestate is incremented, and all connected clients are alerted. They will then fetch the information from the moves they haven't yet applied, and advance their local state to represent the server-state. (Bailing out and refreshing the page if sanity checks reveal they got in a state that's inconsistent with the server.)
+
 _TODO: moves that apply automatically, for example when a draw deck runs out (fixup moves) _
 
 _TODO: talk about how moves must maintain the visibility policies_
