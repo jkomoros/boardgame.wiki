@@ -29,6 +29,18 @@ boardgame takes care that whenever it generates a JSON representation of the gam
 
 #Moves
 
+After a game is initialized, the only way to make modifications to the state is to apply a *move*. A move is constructed with certain parameters (e.g. User 1 draws the card in slot 5 from the draw area).
+
+_TODO: in cases where there are not rounds, but any user may draw a card, the move should not just say which slot to draw from, but "user 1 draws the card from slot 5, which we expect to have value ace of hearts" to make sure that another user doesn't sneak in before them and grab the card they wanted, and they end up drawing the wrong card._
+
+A move has a `legal` method, which returns true if it is legal to apply it at the given game state. For example, a move to draw a card from the draw deck into the current player's hand will only allow the move to apply if the target user is the current user, they are in that phase of their turn, and the draw deck is not empty. This method is important not just for sanity checking, but because a user may have 'proposed' a move when the state was different, and we need to see if it is still legal.
+
+If a move is legal, it is applied. It makes a series of changes to the game state in one transaction, either all or none, and makes sure that state is saved to the database.
+
+Moves should be the smallest unit where we know that all of the actions will definitely apply. For example, if a common action is for a user to draw 3 cards from the top of the deck, if we had a DRAW_3_CARDS action, we could run into a situation where there are only two cards left to draw, at which point the discard must be shuffled into the draw deck, at which point the last card can be drawn. The better way is to represent it as DRAW_CARD which draws one card, and decrements a cardsAllowedToDrawThisTurn on the user object by one at the same time.
+
+_TODO: moves that apply automatically, for example when a draw deck runs out (fixup moves) _
+
 _TODO: talk about how moves must maintain the visibility policies_
 
 # Components
