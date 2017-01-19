@@ -38,3 +38,5 @@ Tooling would help here, to make sure that we know when the Legal check might en
 
 ideally the way the dependency description works is we describe the User.Property.Filter we're OK with. Even if we had access to he unfiltered data, it is filtered down to that in any case. If the data isn't available to provide it unfilled, we refuse to give it. That would help us reason about what information we *actually* need, and I imagine in the vast majority of cases we'd have everything we needed fully from state that we'd always have client-side--and tooling might help us confirm that.
 
+_TODO: even if we do a User.Property.Filter thing, how do we specify the right user? Obviously GameMaster is easy--it's just user 0. But then we'd need maybe something like GameMaster, Me, Others. But what about games like Mysterium Ghost mode where some of the logic would be tied to not User #2 or "not me" but "user who is ghost, whether or not it is me"? Perhaps by allowing users to have names, and allowing speicifying users by index, name, or me/not-me would be enough._
+
