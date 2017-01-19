@@ -92,3 +92,5 @@ Compnents have:
 * Static, always public config. If someone can see that this component is in a given stack (which the stacks' sanitization settings control) then they can see all of this config information. (It is visible to whoever can see the front of the card, conceptually)
 * Public dynamic state. E.g. if for example it was semantically relevant which direction a meeple is pointing, it could be encoded here.
 * Private dynamic state: State that can change but should only be seen by its owner. e.g. the upward-facing number of a dice behind a screen in Dark Moon.
+
+It might be cleaner to just have static and dynamic properties, the precise visibility of which is derived from the ACLs provided by its current owner.
