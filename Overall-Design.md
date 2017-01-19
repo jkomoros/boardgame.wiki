@@ -12,7 +12,7 @@ The game state is comprised entirely of 1 or more *UserStates*. Each UserState r
 
 The other UserStates are all the same type of object, with the same properties and fields as one another. They are in slots 1 and above.
 
-_TODO: is everything a top-level property, or do we need nested states (eek!)_
+_TODO: is everything a top-level property, or do we need nested states (eek!). If we can't just have top-level properties, things get very hard. Look at the TtR as a survey._
 
 #Hidden information
 
