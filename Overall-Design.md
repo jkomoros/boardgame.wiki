@@ -57,6 +57,35 @@ GameState, as discussed above, have to sanitize state for different users depend
 
 # Components
 
+Every game has a list of *components*. Components are every item that can be moved or owned in the game: the cards, dice, meeples, resource tokens, etc. Basically, anything that a game's instruction manual would list so that a player could verify they had all of the pieces before the game starts.
+
+_TODO: is the main board a component, or is it just assumed to exist? _
+
+Components can be comprehensively enumerated before the game even begins, often in a way that is always the same across games. (There are odd exceptions, like Cards Against Humanity custom cards.)
+
+_Note: the terminology for components is often inspired directly by language applicable to cards, because those exercise all of the interesting properties of components. The terminology can be a bit confusing when applied to non-card components.*
+
+Each component is a member of a single *Deck*. Decks are collections of components that all behave (mostly) the same way. For example, one deck might be a list of all of the Player tokens. Another deck might be all of the cards that could ever be pulled from the main draw pile, whereas another Deck is all of the contract cards (to use an example from Ticket to Ride).
+
+Decks have a stable reference ordering that does not ever change during the life of the game (or often across games). The collection of all decks in a game thus provides an index into all of the components that could be referenced.
+
+Components have static state, and dynamic state. Static state never changes even across different runs of the game--for example, it's the information that is encoded into the printing on the card (e.g. attack value, color, etc). Dynamic state is properties of the component that can change throughout the game. For example, in some games the way you orient the card (horizontal or vertical) is semantically relevant, and thus would be encoded as dynamic state on that card. Dice are another example where the static state encodes the values on the various faces, and the dynamic state would encode which face is currently up.
+
+
+A *Stack* is an ordered subset of a Deck. It consists of a reference to the deck it is a subset of, an then an ordered list of integers indexing into that deck. Every deck is split up into 1 or more Stacks, which collectively include each item in the deck a single time. This is an important invariant to maintain.
+
+For example, you might have a deck with a large collection of cards, some of which are not used for this game (perhaps because not enough players are playing). You'd have a number of stacks: 
+
+1. The stack of unused cards. These would never come into play in this card.
+1. The draw stack
+1. The discard stack
+1. The cards held in each player's hand, as a Stack in that UserState
+1. The cards played by a user in front of them, as a Stack.
+
+_TODO: describe visibility of static and dynamic states*
+
+
+
 # Client-side architecture
 
 _TODO: login state, chat, etc_
