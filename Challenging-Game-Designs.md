@@ -1,5 +1,8 @@
 This page collects examples of interesting challenges in various real-world game designs. The idea is that when considering a change to the design of the system, we verify that these interesting use cases are all satisfied.
 
+## Computational Complexity in Ticket To Ride
+Ticket to ride has a number of cases where you need to do _really_ expensive calculations, like longest train, or very complex decisions of if a move is legal or not. These are good stress tests for any ideas about representing IsLegal as a declarative tree of statements, for example.
+
 ## Secret Hitler
 
 *Problem*: Fascists know the other fascists, including Hitler. But Hitler doesn't know who the fascists are. This requires a very weird visibility state that knows quite a bit about the game to know who to reveal it to.
