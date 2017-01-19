@@ -86,6 +86,12 @@ For example, you might have a deck with a large collection of cards, some of whi
 
 _TODO: think through if games where complex laying out of cards is relevant break this. For example, in innovation with melding etc. _
 
+Moves are required to move a card from stack to another, or to move a card in order within a stack. (Although it is possible to have multiple card moves in one logical Move)
+
+Each Stack is owned by precisely one UserState object. Many stacks are owned by GameState (user 0). The UserState object determines the visibility policy for the stack--most of the most interesting policies apply to stacks in particular. That visibility policy applies to both static and dynamic state together.
+
+_TODO: is there a case where the static state of a component would be invisible but the dynamic would be visible, or vice versa? Like a game where players change the orientation of cards in their hands to signal a state to other players without revealing which card it is_
+
 _TODO: describe visibility of static and dynamic states*
 
 
