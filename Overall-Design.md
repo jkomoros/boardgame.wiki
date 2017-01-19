@@ -202,13 +202,14 @@ _TODO: do we have move logic locally or just plop in a whole new state object ea
 # Implementation steps
 
 1) Implement the very basic interfaces
-2) In the repo in an examples sub-directory, create Tic Tac Toe
+2) In the repo in an examples sub-directory, create Tic Tac Toe, using basic Legal() methods.
 3) Test
 4) Implement Pop Four in examples
 5) Create a CLI that makes it possible to propose moves and see state read outs
 6) Implement Blackjack
-7) Create a separate, private repo with examples of other, "harder" games to model. 
-8) Keep iterating on APIs and design until all of those are reasonable to model
-9) Create a very basic web viewer with a dumb client side rendering
-10) Work to have move logic application clientside
-11) Just run with it
+7) Implement the logic engine
+8) Create a separate, private repo with examples of other, "harder" games to model. 
+9) Keep iterating on APIs and design until all of those are reasonable to model
+10) Create a very basic web viewer with a dumb client side rendering
+11) Work to have move logic application clientside
+12) Just run with it
