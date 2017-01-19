@@ -57,6 +57,8 @@ Other examples of fixup move include things that notice that the current player 
 
 GameState, as discussed above, have to sanitize state for different users depending on the visibility policies of specific users. Moves are applied directly on the server, where the full state is available. However, we also can do much of the move mutation on the client--in those cases we have to reason carefully about how to transform the meaty information about the move in a way that preserves the policies. For example, perhaps a user applied a MOVE to swap the order of the private cards #2 and #3 in his hand. Because the policy for that stack is (Stack) Order, the fact that the user swapped those two cards is visible to other players, but not the *contents* of the card. If the policy had been (Stack) Count, then the move would have basically looked like a no-op to other players.
 
+_TODO: do we need a formalized notion of modes and sub-modes and rounds? Or is that too bespoke to try to formalize?_
+
 # Components
 
 Every game has a list of *components*. Components are every item that can be moved or owned in the game: the cards, dice, meeples, resource tokens, etc. Basically, anything that a game's instruction manual would list so that a player could verify they had all of the pieces before the game starts.
