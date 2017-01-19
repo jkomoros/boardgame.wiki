@@ -83,3 +83,12 @@ type UserState interface {
 Some of these methods are just convenience, so maybe there's a general GetProperty/SetProperty/List Properties, and then convenience methods to convert to GetDeck or whatever.
 
 UserStates could choose to store these things in specific slots in a struct (perhaps storing config in struct tags, or just in generic maps).
+
+There is a static list of components -- cards, dice, meeples, resource blocks, etc. Everything that is not the board. Each component can have an owner, and there are stacks for them (although stacks are most useful in cards).  The container (e.g. "bank") is the thing that will set their X/Y property, but that's not in the game state, it's derivable from the GameState plus clientside logic.
+
+Every component is in a "deck": a collection of similar items, which can be shuffled. (THe deck terminology makes most sense for cards)
+
+Compnents have:
+* Static, always public config. If someone can see that this component is in a given stack (which the stacks' sanitization settings control) then they can see all of this config information. (It is visible to whoever can see the front of the card, conceptually)
+* Public dynamic state. E.g. if for example it was semantically relevant which direction a meeple is pointing, it could be encoded here.
+* Private dynamic state: State that can change but should only be seen by its owner. e.g. the upward-facing number of a dice behind a screen in Dark Moon.
