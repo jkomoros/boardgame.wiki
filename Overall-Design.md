@@ -41,6 +41,10 @@ Moves should be the smallest unit where we know that all of the actions will def
 
 Once a move is applied, the version of the gamestate is incremented, and all connected clients are alerted. They will then fetch the information from the moves they haven't yet applied, and advance their local state to represent the server-state. (Bailing out and refreshing the page if sanity checks reveal they got in a state that's inconsistent with the server.)
 
+When a move is proposed (by a user or other mechanism, described below) they are put into a ProposedMove queue. While that queue is not empty, the game engine pulls off the next move in the queue, and sees if it is legal. If it is, it applies it as described above. If it is not, the move is rejected, and the client that proposed it is notified. 
+
+_TODO: what does 'notifying the client' look like? What if an auto-move is rejected?_
+
 _TODO: moves that apply automatically, for example when a draw deck runs out (fixup moves) _
 
 _TODO: talk about how moves must maintain the visibility policies_
@@ -50,6 +54,7 @@ _TODO: talk about how moves must maintain the visibility policies_
 # Client-side architecture
 
 _TODO: talk about animations with pregnant pauses_ 
+_TODO: talk about proposed moves that aren't yet confirmed and temporary UI_
 _TODO: use React?_
 
 #Go implementation patterns
