@@ -147,7 +147,7 @@ A few patterns that can be deployed:
 Which pattern applies will depend on specific context of that part of the game, realistic latency, etc.
 
 Of course, it's not just how to show the animation, it's how to think about how to modify the user state and then be able to bail out if it's rejected. What if a move that applies before our proposed one is applied messes with state that turns out to be necessary? How do we keep track of position changes that have been proposed but aren't yet locked in?
-
+ [See the scratchpad where we explore these issues](https://github.com/jkomoros/boardgame/wiki/Explorations-of-optimistic-client-side-moves)
 ## Animations
 
 In many cases, the moves can logically be applied immediately, but we want to animate them over a much longer period of time so the user can tell what is happening.
