@@ -49,7 +49,7 @@ Most moves are proposed by users client-side, and then formally proposed to the 
 
 After every Move is applied, the game engine checks the game state to see if any FixUp moves need to be applied. If one (or more) does, then a single FixUp move is proposed by the engine. It skips to the front of the queue and is applied, at which point we check again for if new FixUp moves need to be applied. If not, the next move on the queue (which may have been a user move) is applied. 
 
-_TODO: what about things that apply after a given timer? For example, after two minutes, the round ends. _
+_TODO: what about things that apply after a given timer? For example, after two minutes, the round ends. Likely the way to handle this is to formalize the notion of timers-- a move that starts a timer, which the game engine notes and schedules. Basically a move that is queued to fire at a certain point. If at that time the move is legal, it is applied. Otherwise it is discarded. (What about a weird race where a timer is started to end a mode, and it ends early because all the players are done, but when the timer fires later, everyone's back in the same mode again? That would lead to the mode ending early. Probably best to, like other moves, have a parameter in the move that encodes which instantiation of the round its targeting)_
 
 For example, imagine that a user has chosen to draw three cards from the draw deck. Three DRAW_CARD_TO_CURRENT_USER moves are proposed in order. The first two are both legal, but after the second one is applied, the draw deck is now empty. The engine, in its checkFixUp method, detects this, and injects a SHUFFLE_DISCARD_TO_DRAW move. Now the next move runs, and can proceed legally. 
 
