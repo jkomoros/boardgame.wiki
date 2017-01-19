@@ -49,6 +49,8 @@ Most moves are proposed by users client-side, and then formally proposed to the 
 
 After every Move is applied, the game engine checks the game state to see if any FixUp moves need to be applied. If one (or more) does, then a single FixUp move is proposed by the engine. It skips to the front of the queue and is applied, at which point we check again for if new FixUp moves need to be applied. If not, the next move on the queue (which may have been a user move) is applied. 
 
+_TODO: what about things that apply after a given timer? For example, after two minutes, the round ends. _
+
 For example, imagine that a user has chosen to draw three cards from the draw deck. Three DRAW_CARD_TO_CURRENT_USER moves are proposed in order. The first two are both legal, but after the second one is applied, the draw deck is now empty. The engine, in its checkFixUp method, detects this, and injects a SHUFFLE_DISCARD_TO_DRAW move. Now the next move runs, and can proceed legally. 
 
 Other examples of fixup move include things that notice that the current player has no more legal actions they may do on their turn, and thus we should advance to the next player (and reset whatever state is necessary when they become the player, for example to keep track of remainingCardsAllowedToDraw)
