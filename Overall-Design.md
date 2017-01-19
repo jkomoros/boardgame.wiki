@@ -53,6 +53,8 @@ _TODO: talk about how moves must maintain the visibility policies_
 
 # Client-side architecture
 
+_TODO: login state, chat, etc_
+
 _TODO: talk about animations with pregnant pauses_ 
 _TODO: talk about proposed moves that aren't yet confirmed and temporary UI_
 _TODO: use React?_
