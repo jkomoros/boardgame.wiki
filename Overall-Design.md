@@ -131,6 +131,23 @@ _TODO: explore if we can formalize IsLegal logic to list the userState objects i
 
 ## Optimistically applying moves
 
+Even if we know a move is legal, once a user proposes it, there could be a dissatisfying lag from the time that the move is proposed to when the move is confirmed. If nothing happens in that time, the user could feel that the app isn't working.
+
+There isn't a one-size fits all solution. Some examples:
+
+1) Moves that hugely modify the board state, and where we shouldn't commit it until we're 100% sure it will go
+2) Moves that are almost entirely likely to be accepted, and where if we have to revert it it's not a big deal--like reordering (private) cards in my user hand. These can just be done optimistically and the rendering undone if they didn't go.
+
+A few patterns that can be deployed:
+1) Doing the move optimistically as soon as it is proposed, snapping back if it fails
+2) Doing the move optimistically, but leaving the component as grayed out until it is confirmed
+3) While we're waiting for confirmation, change e.g. the button state to show we got it and are thinking
+4) Modal loading indicator while we wait for a response
+
+Which pattern applies will depend on specific context of that part of the game, realistic latency, etc.
+
+Of course, it's not just how to show the animation, it's how to think about how to modify the user state and then be able to bail out if it's rejected. What if a move that applies before our proposed one is applied messes with state that turns out to be necessary? How do we keep track of position changes that have been proposed but aren't yet locked in?
+
 ## Animations
 
 In many cases, the moves can logically be applied immediately, but we want to animate them over a much longer period of time so the user can tell what is happening.
