@@ -80,4 +80,6 @@ type UserState interface {
 }
 ```
 
+Some of these methods are just convenience, so maybe there's a general GetProperty/SetProperty/List Properties, and then convenience methods to convert to GetDeck or whatever.
+
 UserStates could choose to store these things in specific slots in a struct (perhaps storing config in struct tags, or just in generic maps).
