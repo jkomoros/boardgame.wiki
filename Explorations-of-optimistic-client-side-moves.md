@@ -42,3 +42,5 @@ _TODO: even if we do a User.Property.Filter thing, how do we specify the right u
 
 Note that some moves have private info only visible to one user (like draw-top-card where only the user who drew the card knows what the card's value is). 
 
+Another thought: we could have Move.IsLegal depend on declarative logical statements tied to specific properties (and potentially the outcome of calculations), and then be able to reason about when there ? where we can't get an asnwer, and if that matters. If the top-level thing is AND, and the first thing we don't know due to sanitizing, but the second one we know is false, then we can report false even though we don't know the first thing. This requires us representing the logic statements in a weird declarative form, and I can almost guarantee we'll have weird IsLegal logic that doesn't fit that way.
+
