@@ -46,4 +46,11 @@ Another thought: we could have Move.IsLegal depend on declarative logical statem
 
 Another complication: in practice the IsLegal is a chain of logic, because if everything wants to check that the player proposing a move is the current player, then we want to factor that out into a sub-method they all rely on, OO style. That might also be possible if we represent the whole thing as a re-ified logic expression (possibly with parameterized function calls, which is an escape hatch for complexity)
 
+# Logic engine
+
+A few things that are nice about having a declarative logic engine: 
+1) We actually might not need to use gopherjs, because the model transactions will be simple, and the logic engine can be evaluated anywhere (although we'll likely still need it for interesting/challenging helper functions, like TtR's Longest Train)
+2) It's easier to reason about ACLs. A leaf logic expression of Property.Contains Deck[0][1] only works if the ACL is set to public or visible to that user, whereas Len would work as long as it's not set to private.
+
+
 
