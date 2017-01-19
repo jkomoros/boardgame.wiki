@@ -110,6 +110,8 @@ The client is responsible for taking the GameState (which represents all semanti
 
 When a new state object is "installed" in the client, each of the stacks that each component is in are responsible for figuring out a position for each component sprite.
 
+The way this is implemented in practice is that the game is a web component, which takes the gameState object and then uses databinding to render out all of the sub-components. (Note that animation makes this complicated, see below)
+
 ## Applying moves
 
 The server is always canonical with regard to the current state of the game. However, it would be annoying if, as a user, you did a move and then the UI didn't update until after the server applied the move and gave the new state to the client which was then re-rendered anew. (To say nothing of how jarring that would be if the precise X/Y positions of components were not deterministic given which stack and stack position they were in.)
