@@ -84,3 +84,6 @@ Moves take a state and then apply a list of actions in order, some collection of
 * Start or cancel a timer (with a certain starting value)
 
 _TODO: audit move logic in TtR. Are there any examples where we need conditional logic? Presumably we're going to run into those very often, which breaks this model..._
+
+#ACL information
+For the moves and logic engine, it's important for a thing to know if a property it's reading is full information or sanitized (and to what degree). That implies some kind of metadata stored on the object. For Go, I think it makes the most sense to tag structs. But in JSON we'd need some other way to smuggle out the information--likely as a dict at the top of the UserState?
