@@ -1,1 +1,26 @@
 This is a really hard challenge. This is a scratchpad to explore it.
+
+The simplest possible thing is a thing where we do no optimistic UI changes until they are confirmed, and each time the server makes a move we simply cram in that new state config object and rely on Polymer databinding or React to propogate the changes. 
+
+This has two problems: 1) hard to animate things, especially components that move X/Y 2) doesn't give us a good option of UI to show after a move is proposed but before the server confirms it.
+
+To solve both of these two problems, however, requires a way more complex architecture. The moves have to be able to check legality (or likely legality) client-side. We have to be able to apply moves client-side.
+
+One sketch of a solution:
+
+We maintain the current state object, and a list of UserProposedMoves. These are moves that we know about that we've proposed.
+
+We maintain a CanonicalState which represents the last thing we know the server knew. This could either be just literally the bytes it gave us, or a modified version of previous canonical that server told us about. 
+
+We have a ComputedState, which consists of CanonicalState plus all ProposedMoves that have not yet been confirmed.
+
+If one comes back failure, we have to roll back. If we can just cram back in the old CanonicalState, that's great--but only if we know how to do animations from cramming in a new canonical state. Otherwise we have to implement move undo logic which is really painful.
+
+Every time the server tells us the canonical has changed, we re-apply all of our ProposedMoves to it again (skipping it silently but keeping it if our client side legality check fails). Whenever the server tells us one of our proposed moves was actually applied or failed, we remove it from our ProposedMoves queue.
+
+Two things that have to be true:
+1) We can do legality checks locally, with at least reasonable confidence
+2) We have a way to do animations that diffs two state objects and does the right thing with animations, keeping track of which objects appear to be the same.
+
+There will be SOME pattern that makes 2 true, and the other is challenging but not impossible.
+
