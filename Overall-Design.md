@@ -120,6 +120,17 @@ When a user proposes a move, a client-side move object is created. That is then 
 
 The new entire state object is re-installed locally. Because we know all of the moveable pieces, we can keep track of which one is which (hidden items in stacks get a unique but random ID for us). We then recalculate X/Y positions for each component based on which stack they are in and other logic, and then we use CSS animations to animate those from their previous location to their new location. 
 
+Another approach is to actually make modifications to the state object clientside in a way that mirrors what the server did. This is hard for a number of reasons:
+1) We need to possibly re-implement the logic both clientside and serverside (or go through contortions with something like gopherjs).
+2) The server operates on the full state of the objects and only santizes them for a given user as the very last step. But clientside we're dealing with the santized data. Most moves should translate cleanly (e.g. a move component move within a stack that is set to Visibility:Count would just be a no-op), but we'd have to think about the number of actual moves that exist and if there are any that are impossible to do with sanitized data
+3) Even if we can implement the actual model changes with little code, in many cases the IsLegal code is extremely meaty, may rely on state that is sanitized away from this client's visibility, and is necessary to do "optimistic" moves. (One option may be to have the client-side IsLegal be a IsLikelyLegal check, which can be the same as IsLegal, unless it relies on state that may be hidden)
+
+_TODO: explore how many atomic move types we need (and if we can group them into a notion of a declarative transaction_
+
+_TODO: explore if we can formalize IsLegal logic to list the userState objects it depends on in a way that we can bail early with "illegal" for calculations that require state that has been sanitized out of view for this user? And if that's general enough? (For example, is there a game where there's private state in GameState that is necessary for just about every user-initatied move?)_
+
+## Optimistically applying moves
+
 ## Animations
 
 In many cases, the moves can logically be applied immediately, but we want to animate them over a much longer period of time so the user can tell what is happening.
