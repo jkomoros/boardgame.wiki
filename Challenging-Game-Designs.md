@@ -1,0 +1,35 @@
+This page collects examples of interesting challenges in various real-world game designs. The idea is that when considering a change to the design of the system, we verify that these interesting use cases are all satisfied.
+
+## Secret Hitler
+
+*Problem*: Fascists know the other fascists, including Hitler. But Hitler doesn't know who the fascists are. This requires a very weird visibility state that knows quite a bit about the game to know who to reveal it to.
+
+A VisibilityState of VisibleToUsers that is a list of user IDs might be the only way to do it?
+
+## Dark Moon
+
+Dark Moon has the notion of various dice (which are components), which can be either in the general pool, or hidden behind the player screen. This is an example of a component that has dynamic state (which side is showing) that needs to be hidden to other players.
+
+## Ticket To Ride Contract Rejection Phase
+
+This is not particular to Ticket to Ride, but the use case demonstrates it. Much of Ticket To Ride proceeds in orderly turns, where only one user may make a move at a time. However, at the very beginning of the game, users are given three contract cards, and they may reject up to two of them. The order in which they do this is not set; they may do it in any order, before signaling they are OK to proceed. 
+
+This example illustrates the need for more than just a "single player is current player" mode.
+
+## Cards Against Humanity
+
+In most cases, the list of components is fixed across all games of that type. However, in some examples, like Cards Against Humanity, the players can customize a card for that game. A similar thing applies to Pandemic Legacy, but in those cases the possible modifications are easy to model in advance.
+
+This use case gets at that components are not always fully fixed in their "Static" state.
+
+## Mysterium Ghost
+
+In Mysterium, one (or possibly two) players are the ghost, and all others are the guessers. Their rules and types of state are fundamentally different across those two roles.
+
+This gets at the fact that different users may have different structs representing their game states. The roles are very different, but are fixed for the life of the game.
+
+## House on Haunted Hill
+
+In House on Haunted Hill, all players start off with the same basic rules. However, at some point in the middle of the game, one of the characters will turn into a demon, at which point their rules will drastically change compared to other users. (That game also has ~30 different demon rulesets that could be triggered, but that's not challenging to handle.) 
+
+The challenge is that at a key point in the game, a given "normal" user switches roles in a fundamental way that is likely hard to model with only one UserState object schema used by all users
