@@ -14,8 +14,6 @@ The other UserStates are all the same type of object, with the same properties a
 
 _TODO: is everything a top-level property, or do we need nested states (eek!). If we can't just have top-level properties, things get very hard. Look at the TtR as a survey._
 
-_TODO: depending on how everything is modeled, it might be a pain to get state information (i.e. if it's denormalized it might be annoying to 'grab'. Implies a need for a virtual property, which is derived at query time deterministically from states in other parts of the overall state. For example, an isCurrentPlayer property on each PlayerState that checks to see if the currentPlayer property is equal to our id._
-
 #Hidden information
 
 The server can see the full canonical state representing the current game--it must. However, there is often information that a given user may see that others may not. For example, if a user has cards in their hand, that player can see precisely which cards they have, and in which order they are arranged, but other players can only see how many cards that player holds in their hand.
@@ -31,6 +29,12 @@ Different UserState properties can be configured with different policies:
 * Private : no information is revealed, except to the user whose state it is on. For example, in a game like Secret Hitler, the "IsFascist" property would be set to Private.
 
 boardgame takes care that whenever it generates a JSON representation of the gamestate, it first generates it and then obscures properties based on their policy before transmitting them to a specific client.
+
+#Derived Properties
+
+Most properties are set statically and stored in the database. There are other properties that are "Derived" --they can be deterministically derived from the rest of the state of game. After a move is applied, the non-derived properties are persisted to the database, and then for each derived property we calculate it by calling its function and passing the current state. Things like UserGroups are often Derived properties. Another example is an isCurrentPlayer boolean on each PlayerState. It's useful for convenience, but the canonical state is stored, in denormalized fashion, on GameState.CurrentPlayerID. 
+
+_TODO: some properties are rare to need and expensive to calculate. Ideally those would describe their dependencies or something?_
 
 #Moves
 
