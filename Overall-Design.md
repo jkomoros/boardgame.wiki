@@ -27,7 +27,8 @@ Different UserState properties can be configured with different policies:
 * Public - every user may see this information. For stacks, the precise identity and order of each card is visible to all users.
 * (Stack) Order: The number of items and the ordering of those items is visible, but now what they are. Instead of revealing the actual card, a stable identifier is revealed, so we can keep track of, for example, when the user reorders the (hidden) cards in his hand.
 * (Stack) Count: For a list item, reveal only the number of items in the Stack, not the order of them. This is useful, for example, for a shuffled draw stack, where even the order of the items after they are shuffled should not be visible.
-* Private : no information is revealed. For example, in a game like Secret Hitler, the "IsFascist" property would be set to Private.
+* PrivateToGroup: only users who are enumerated in the given UserGroup may see the information. UserGroups are a special type of property (like Timers are special) that are normally stored on GameMaster, and can themselves be ACL'd. So the group of Fascists in Secret Hitler would be ACLd so that IsFascist is only visible to Group:GameMaster.Fascist, and GameMaster.Fasisct is set to Stack Count for everyone not on it.
+* Private : no information is revealed, except to the user whose state it is on. For example, in a game like Secret Hitler, the "IsFascist" property would be set to Private.
 
 boardgame takes care that whenever it generates a JSON representation of the gamestate, it first generates it and then obscures properties based on their policy before transmitting them to a specific client.
 
