@@ -14,6 +14,8 @@ The other UserStates are all the same type of object, with the same properties a
 
 _TODO: is everything a top-level property, or do we need nested states (eek!). If we can't just have top-level properties, things get very hard. Look at the TtR as a survey._
 
+_TODO: depending on how everything is modeled, it might be a pain to get state information (i.e. if it's denormalized it might be annoying to 'grab'. Implies a need for a virtual property, which is derived at query time deterministically from states in other parts of the overall state. For example, an isCurrentPlayer property on each PlayerState that checks to see if the currentPlayer property is equal to our id._
+
 #Hidden information
 
 The server can see the full canonical state representing the current game--it must. However, there is often information that a given user may see that others may not. For example, if a user has cards in their hand, that player can see precisely which cards they have, and in which order they are arranged, but other players can only see how many cards that player holds in their hand.
