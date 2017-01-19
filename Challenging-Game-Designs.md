@@ -9,6 +9,8 @@ Ticket to ride has a number of cases where you need to do _really_ expensive cal
 
 A VisibilityState of VisibleToUsers that is a list of user IDs might be the only way to do it?
 
+Likely the easiest way is to create a notion of a UserGroup that lists a set of IDs of users who are in the group. This can calculated at any point by running a given ExtractUserGroups function, which is given the total state and sets which users are in which user group. This allows teams, including fascists, to know the state. The population in this would have to be allowed to be ACL'd, too, to satisfy the SH case--you can only see the items in this list if you are in it. Then there's a VisibleToGroup ACL that takes a UserGroup.
+
 ## Dark Moon
 
 Dark Moon has the notion of various dice (which are components), which can be either in the general pool, or hidden behind the player screen. This is an example of a component that has dynamic state (which side is showing) that needs to be hidden to other players.
