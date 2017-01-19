@@ -116,9 +116,9 @@ The server is always canonical with regard to the current state of the game. How
 
 When a user proposes a move, a client-side move object is created. That is then serialized and sent to the server, which then waits for confirmation (actually not really--more on that later). The server receives the move and puts it in the PendingMove queue. At some point (hopefully soon), the move is checked whether it's legal, and then applied. The client is notified that the model has been modified (which would be true no matter who proposed the move), and then we go ahead and apply it locally. (If it was rejected, the server would have notified us some other way _how?_). 
 
-The new entire state object is re-installed locally. Because we know all of the moveable pieces, we can keep track of which one is which (hidden items in stacks get a unique but random ID for us). We then recalculate X/Y positions for each component based on which stack they are in and other logic, and then we use CSS animations to animate those from their previous location to their new location. (TODO: this could get really expensive--is there a way to not have to diff every component? Do we just *use react*?) 
+The new entire state object is re-installed locally. Because we know all of the moveable pieces, we can keep track of which one is which (hidden items in stacks get a unique but random ID for us). We then recalculate X/Y positions for each component based on which stack they are in and other logic, and then we use CSS animations to animate those from their previous location to their new location. 
 
-_TODO: figure out if we do something clever about keeping track of which components moved and use web components that render state, or just use react or something_
+
 
 
 
@@ -127,6 +127,8 @@ _TODO: login state, chat, etc_
 
 _TODO: talk about animations with pregnant pauses_ 
 _TODO: talk about proposed moves that aren't yet confirmed and temporary UI_
+
+_TODO: do we have move logic locally or just plop in a whole new state object each time? What kinds of moves can we actually do in a move (outside of a legal calculation?) And note that if the legal calculation is most important (and varied), we still need to have that clientside so we can reject the move as soon as it is proposed_
 
 
 #Go implementation patterns
