@@ -51,6 +51,24 @@ Another complication: in practice the IsLegal is a chain of logic, because if ev
 A few things that are nice about having a declarative logic engine: 
 1) We actually might not need to use gopherjs, because the model transactions will be simple, and the logic engine can be evaluated anywhere (although we'll likely still need it for interesting/challenging helper functions, like TtR's Longest Train)
 2) It's easier to reason about ACLs. A leaf logic expression of Property.Contains Deck[0][1] only works if the ACL is set to public or visible to that user, whereas Len would work as long as it's not set to private.
+3) Logic engines (as long as expressions are immutable by the engine) make it easy to re-use logic like "Only Legal If Current Player", just by pointing to an existing expression.
 
+Error messages could be hard. If a single required thing is not true, we obviously report that. But what if none of a list taht requires at least one is true?
 
+Basic set up:
+1) A logic expression has an Evaluate(state) which returns True, False, or Maybe. Maybe means the answer COULD be yes.
+2) Logic expressions have a "Reason", which is used to produce an error message if it is false. The reason should be set at the lowest part of the tree where it makes sense. (So if you're checking for inequality, you'd set it at the Not that has the equality check underneath)
+3) Leaf expressions consist of the following:
+* Equality/Inequality - left and right can be a constant or a property expression
+
+Property expressions take a string to evaluate against the state, and return an int, float, string, bool, or stack. There are also constant expressions. Property expressions might be "gameMaster.currentPlayer", or "player[0].cards.length". If the ACL of the given property is not enough to definitively say, the expression returns MAYBE.
+
+Stack equality: Contains, DoesNotContain. (How to have this be for the component but also for dynamic state on component?)
+
+Conjunction expressions:
+* AND - all must be true
+* OR - at least one must be true
+* NOT - flips the boolean value
+
+Logic expressions are implemented as Structs in Go with Evalute methods, but they also can be serialized to JSON and evaluated in an engine in JS.
 
