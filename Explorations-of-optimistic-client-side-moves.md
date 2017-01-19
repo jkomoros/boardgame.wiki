@@ -36,3 +36,5 @@ So maybe the pattern is: the Legal check is one check. It describes the properti
 
 Tooling would help here, to make sure that we know when the Legal check might end up in a state where important state won't be visible.
 
+ideally the way the dependency description works is we describe the User.Property.Filter we're OK with. Even if we had access to he unfiltered data, it is filtered down to that in any case. If the data isn't available to provide it unfilled, we refuse to give it. That would help us reason about what information we *actually* need, and I imagine in the vast majority of cases we'd have everything we needed fully from state that we'd always have client-side--and tooling might help us confirm that.
+
