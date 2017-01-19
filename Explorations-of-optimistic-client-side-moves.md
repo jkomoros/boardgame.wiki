@@ -24,3 +24,9 @@ Two things that have to be true:
 
 There will be SOME pattern that makes 2 true, and the other is challenging but not impossible.
 
+For #1, all legality checks are written in Go. There are two: LikelyLegal, and Legal. LikelyLegal does the best it can without relying on state that might be hidden to it; Legal is the final answer. 
+
+For example, if you have a move that is only legal if the current player is player #1 and GameState.SecretThing is not true, LikelyLegal would check if current player is #1, and Legal would check for that and also inspect GameState.Secret. The best practice would be that Legal calls LikelyLegal and if it's true does the final checks.  LikelyLegal must never have a false-negative, but is understood to sometimes have false-positives.
+
+LikelyLegal and MakeMove are the implementations cross-compiled to JS via gopherjs. 
+
