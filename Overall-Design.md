@@ -108,14 +108,19 @@ That said, we also strive to make dynamic changes and animations locally and min
 
 The client is responsible for taking the GameState (which represents all semantically relevant state) and rendering it in a view. As a general rule, X/Y coordinates are _not_ part of the state--unless their precise position is semantically relevant. (It is far better to have a component be 'owned' by a specific Stack, which then sets its precise X/Y.) 
 
+When a new state object is "installed" in the client, each of the stacks that each component is in are responsible for figuring out a position for each component sprite.
+
 ## Applying moves
 
 The server is always canonical with regard to the current state of the game. However, it would be annoying if, as a user, you did a move and then the UI didn't update until after the server applied the move and gave the new state to the client which was then re-rendered anew. (To say nothing of how jarring that would be if the precise X/Y positions of components were not deterministic given which stack and stack position they were in.)
 
-When a user proposes a move, a client-side move object is created. That is then serialized and sent to the server, which then waits for confirmation (actually not really--more on that later). The server receives the move and puts it in the PendingMove queue. At some point (hopefully soon) 
+When a user proposes a move, a client-side move object is created. That is then serialized and sent to the server, which then waits for confirmation (actually not really--more on that later). The server receives the move and puts it in the PendingMove queue. At some point (hopefully soon), the move is checked whether it's legal, and then applied. The client is notified that the model has been modified (which would be true no matter who proposed the move), and then we go ahead and apply it locally. (If it was rejected, the server would have notified us some other way _how?_). 
 
-_TODO: how much should Stacks in models be responsible for positioning components they own?_
-_TODO: use React?_
+The new entire state object is re-installed locally. Because we know all of the moveable pieces, we can keep track of which one is which (hidden items in stacks get a unique but random ID for us). We then recalculate X/Y positions for each component based on which stack they are in and other logic, and then we use CSS animations to animate those from their previous location to their new location. (TODO: this could get really expensive--is there a way to not have to diff every component? Do we just *use react*?) 
+
+_TODO: figure out if we do something clever about keeping track of which components moved and use web components that render state, or just use react or something_
+
+
 
 
 _TODO: login state, chat, etc_
