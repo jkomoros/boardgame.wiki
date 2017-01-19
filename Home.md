@@ -1,3 +1,6 @@
+*This page is just a bunch of scratch notes from an early exploration. It's superceded by the other documents in the wiki.*
+
+
 A server written in Go that works on heroku,using a generic SQL datastore.
 
 The model mutation logic is written in Go, and compiled to JS with gopher-js. Client-side, items are custom elements (so creation of new one goes through a parametized constructor), and then they're moved around as logical items based on mutators. Additional logic to put the custom elements in the right containers is necessary to write.
