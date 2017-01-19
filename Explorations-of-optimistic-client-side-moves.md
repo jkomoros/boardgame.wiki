@@ -72,3 +72,15 @@ Conjunction expressions:
 
 Logic expressions are implemented as Structs in Go with Evalute methods, but they also can be serialized to JSON and evaluated in an engine in JS.
 
+#Moves engine
+
+It seems like it makes sense to have moves not be generic code but also an expression that can be evaluated. That makes it easy to port to JS client-side, and also makes it much easier to rigorously reason about what moves do to various ACL'd properties.
+
+Moves take a state and then apply a list of actions in order, some collection of:
+* Increment or decrement a numeric property by a constant
+* Set a property a constant
+* Set a property to the value of another property
+* Move a component at a specific or relative location in a stack to a specific or relative index of another stack
+* Start or cancel a timer (with a certain starting value)
+
+_TODO: audit move logic in TtR. Are there any examples where we need conditional logic? Presumably we're going to run into those very often, which breaks this model..._
