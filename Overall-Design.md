@@ -14,12 +14,28 @@ The other UserStates are all the same type of object, with the same properties a
 
 #Hidden information
 
+The server can see the full canonical state representing the current game--it must. However, there is often information that a given user may see that others may not. For example, if a user has cards in their hand, that player can see precisely which cards they have, and in which order they are arranged, but other players can only see how many cards that player holds in their hand.
+
+boardgame makes sure that not only is that hidden information never rendered in a visible way to the user, but also the state objects that are loaded clientside and modified never leak that information.
+
+Different UserState properties can be configured with different policies:
+
+* Public - every user may see this information. For stacks, the precise identity and order of each card is visible to all users.
+* (Stack) Order: The number of items and the ordering of those items is visible, but now what they are. Instead of revealing the actual card, a stable identifier is revealed, so we can keep track of, for example, when the user reorders the (hidden) cards in his hand.
+* (Stack) Count: For a list item, reveal only the number of items in the Stack, not the order of them. This is useful, for example, for a shuffled draw stack, where even the order of the items after they are shuffled should not be visible.
+* Private : no information is revealed. (TODO: can I think of a case we'd actually need this?)
+
+boardgame takes care that whenever it generates a JSON representation of the gamestate, it first generates it and then obscures properties based on their policy before transmitting them to a specific client.
+
 #Moves
+
+_TODO: talk about how moves must maintain the visibility policies_
 
 # Components
 
 # Client-side architecture
 
+_TODO: talk about animations with pregnant pauses_ 
 _TODO: use React?_
 
 #Go implementation patterns
