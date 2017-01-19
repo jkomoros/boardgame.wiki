@@ -40,7 +40,7 @@ _TODO: some properties are rare to need and expensive to calculate. Ideally thos
 
 After a game is initialized, the only way to make modifications to the state is to apply a *move*. A move is constructed with certain parameters (e.g. User 1 draws the card in slot 5 from the draw area).
 
-_TODO: in cases where there are not rounds, but any user may draw a card, the move should not just say which slot to draw from, but "user 1 draws the card from slot 5, which we expect to have value ace of hearts" to make sure that another user doesn't sneak in before them and grab the card they wanted, and they end up drawing the wrong card._
+Moves describe not just the broad terms of the proposed move (e.g. "user 1 draws the card from slot 5 in the draw area"), but also encodes relevant state that the move expects to be still true. For example, it might encode "user 1 draws the card from slot 5 in draw area, which is a blue card." That way, if the game state has changed by the time the move is actually applied, its Legal check will fail and the move will not be applied. In many cases this doesn't matter, because only the current player can make a move at any one time. But there are a number of games where at some point in the game all users may move at the same time, so it's conceivable that by the time a user's move is actually applied, another user has changed that state underneath them. This avoids them accidentally drawing the wrong card.
 
 _TODO: moves have some properties that have different visibility. For example, a "deal card from deck" has the player the card is going to, but doesn' thave the actual card that is drawn until the card is actually drawn--and then it is only visible to that one user._
 
