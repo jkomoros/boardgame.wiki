@@ -69,6 +69,8 @@ _TODO: do we need a formalized notion of modes and sub-modes and rounds? Or is t
 
 Every game has a list of *components*. Components are every item that can be moved or owned in the game: the cards, dice, meeples, resource tokens, etc. Basically, anything that a game's instruction manual would list so that a player could verify they had all of the pieces before the game starts.
 
+_TODO: are components/stacks actually a sub-class of a more general items/sets, where item is a pre-enumerated list of things, and set is a stack, but with no notion of physical components with a location?_
+
 _TODO: is the main board a component, or is it just assumed to exist?_
 
 Components can be comprehensively enumerated before the game even begins, often in a way that is always the same across games. (There are odd exceptions, like Cards Against Humanity custom cards.)
