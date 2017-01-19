@@ -82,6 +82,8 @@ Components have static state, and dynamic state. Static state never changes even
 
 A *Stack* is an ordered subset of a Deck. It consists of a reference to the deck it is a subset of, an then an ordered list of integers indexing into that deck. Every deck is split up into 1 or more Stacks, which collectively include each item in the deck, with no card in multiple stacks. This is an important invariant to maintain.
 
+_TODO: do stacks have a cap property (how many items they can have? It seems like there are lots of places where we'd have a ton of "stacks" where each has one slot. For example, the five slots of train cards on the board in TtR, or again in TtR whether or not each train slot on the map on routes is occupied, and by which component._
+
 _TODO: are they any scenarios I can think of where a card is in multiple stacks?_
 
 For example, you might have a deck with a large collection of cards, some of which are not used for this game (perhaps because not enough players are playing). You'd have a number of stacks: 
