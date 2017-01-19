@@ -120,6 +120,32 @@ When a user proposes a move, a client-side move object is created. That is then 
 
 The new entire state object is re-installed locally. Because we know all of the moveable pieces, we can keep track of which one is which (hidden items in stacks get a unique but random ID for us). We then recalculate X/Y positions for each component based on which stack they are in and other logic, and then we use CSS animations to animate those from their previous location to their new location. 
 
+## Animations
+
+In many cases, the moves can logically be applied immediately, but we want to animate them over a much longer period of time so the user can tell what is happening.
+
+There are two approaches:
+
+1) Actually apply the moves quickly, but when playing back moves clientside insert pauses for animations to complete before the next move we know about is performed clientside.
+
+2) Actually introduce the pause at the server with a configured time after each move to wait before applying the next one.
+
+The first could lead to weird states where one competitor has animations turned up way fast, and in a fast-paced game where everyone may move at the same time, the competitor with normal animations is at a disadvantage. 
+
+The second seems odd (it's presntation, not model), introduces weird races on the server, and also forces everything to slow down very far--and if different users have different animation speeds set we _still_ need a way to not have different users way out of sync time wise. For example, if a user draws five cards, each one should be technically separate moves, with a short time delay, but the animations should mostly play concurrently so they appear to fan from the deck to the hand to the user.
+
+_TODO: decide which of the two time-based animation approaches to do_
+
+Animations often consist of animating a component from one part of the screen to another. This is challenging with databinding, because entirely new instances of the element might be created and destroyed.
+
+There are a couple of obvious approaches:
+
+1) See if something like React can notice they are the same thing and re-use the same DOM, which would allow it to be animated (how _does) React do animations that require layout to be set before animating?
+
+2) Use e.g. Polymer databinding, but only to position a transparent, sized shim. Then have all of the components actually exist as top-level sprites, where we set their top/left to their associated shim's position, so we can animate them.
+
+_TODO: figure out how to animate elements that move stacks, including looking at Paul Lewis's FLIP pattern closely_
+
 
 
 
