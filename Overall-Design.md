@@ -72,7 +72,9 @@ Decks have a stable reference ordering that does not ever change during the life
 Components have static state, and dynamic state. Static state never changes even across different runs of the game--for example, it's the information that is encoded into the printing on the card (e.g. attack value, color, etc). Dynamic state is properties of the component that can change throughout the game. For example, in some games the way you orient the card (horizontal or vertical) is semantically relevant, and thus would be encoded as dynamic state on that card. Dice are another example where the static state encodes the values on the various faces, and the dynamic state would encode which face is currently up.
 
 
-A *Stack* is an ordered subset of a Deck. It consists of a reference to the deck it is a subset of, an then an ordered list of integers indexing into that deck. Every deck is split up into 1 or more Stacks, which collectively include each item in the deck a single time. This is an important invariant to maintain.
+A *Stack* is an ordered subset of a Deck. It consists of a reference to the deck it is a subset of, an then an ordered list of integers indexing into that deck. Every deck is split up into 1 or more Stacks, which collectively include each item in the deck, with no card in multiple stacks. This is an important invariant to maintain.
+
+_TODO: are they any scenarios I can think of where a card is in multiple stacks? _
 
 For example, you might have a deck with a large collection of cards, some of which are not used for this game (perhaps because not enough players are playing). You'd have a number of stacks: 
 
@@ -81,6 +83,8 @@ For example, you might have a deck with a large collection of cards, some of whi
 1. The discard stack
 1. The cards held in each player's hand, as a Stack in that UserState
 1. The cards played by a user in front of them, as a Stack.
+
+_TODO: think through if games where complex laying out of cards is relevant break this. For example, in innovation with melding etc. _
 
 _TODO: describe visibility of static and dynamic states*
 
