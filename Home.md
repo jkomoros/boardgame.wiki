@@ -94,3 +94,16 @@ Compnents have:
 * Private dynamic state: State that can change but should only be seen by its owner. e.g. the upward-facing number of a dice behind a screen in Dark Moon.
 
 It might be cleaner to just have static and dynamic properties, the precise visibility of which is derived from the ACLs provided by its current owner.
+
+The concept of 'deck' and 'stack' make more sense for cards, but the principles apply for all components:
+
+1. Anything that can be moved or owned is a component (anything that instructions to a game would list as included)
+1. Every component is a member of a 'deck'. A deck is an exhaustive list of a collection of similar items, in a stable reference ordering that never changes--it is set at config time and can be stably referred to at any time.
+1. A Stack is a ordered subset of a Deck. It consists of a reference to the deck, and then a list of int IDs to members of that deck, in sorted order.
+1. Every deck is split up into stacks who are owned by different players (in many cases, GameManagerUser, but in other cases specific users). The union of all items in those stacks must be precisely the contents of the whole Deck. That is, every item enumerated in the deck must be a member of precisely one stack, each of which is in one UserState object.
+1. All moves should be careful to maintain the invariant, via transactions, that each card/component must be in precisely one stack at a time.
+1. Components have a static state that is configured in the config and never changes (e.g. what is printed on the card). They also may have dynamic state that can change at runtime according to moves.
+1. The UserState object that owns a stack configures its visibility. Some stacks are fully visible to all users; some only reveal non-real stable IDs for cards (so we can keep track of animating order of the cards without revealing their contents) some reveal only the count of items, and some reveal nothing. 
+1. The precise X/Y positions of a component are not encoded in the gamestate; that is derivable from the current gamestate and the client-side display logic.
+
+(Thought exercise: any examples where a static bit of state for a component is public, but the dynamic state should be private to other users? Or vice versa?)
