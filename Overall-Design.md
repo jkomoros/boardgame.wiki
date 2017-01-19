@@ -53,9 +53,7 @@ For example, imagine that a user has chosen to draw three cards from the draw de
 
 Other examples of fixup move include things that notice that the current player has no more legal actions they may do on their turn, and thus we should advance to the next player (and reset whatever state is necessary when they become the player, for example to keep track of remainingCardsAllowedToDraw)
 
-_TODO: moves that apply automatically, for example when a draw deck runs out (fixup moves) _
-
-_TODO: talk about how moves must maintain the visibility policies_
+GameState, as discussed above, have to sanitize state for different users depending on the visibility policies of specific users. Moves are applied directly on the server, where the full state is available. However, we also can do much of the move mutation on the client--in those cases we have to reason carefully about how to transform the meaty information about the move in a way that preserves the policies. For example, perhaps a user applied a MOVE to swap the order of the private cards #2 and #3 in his hand. Because the policy for that stack is (Stack) Order, the fact that the user swapped those two cards is visible to other players, but not the *contents* of the card. If the policy had been (Stack) Count, then the move would have basically looked like a no-op to other players.
 
 # Components
 
