@@ -46,3 +46,10 @@ Related: in that case does the countdown timer get included in state? Or does ev
 In House on Haunted Hill, all players start off with the same basic rules. However, at some point in the middle of the game, one of the characters will turn into a demon, at which point their rules will drastically change compared to other users. (That game also has ~30 different demon rulesets that could be triggered, but that's not challenging to handle.) 
 
 The challenge is that at a key point in the game, a given "normal" user switches roles in a fundamental way that is likely hard to model with only one UserState object schema used by all users
+
+#Evolution: Climate
+
+In Evolution: Climate, players can have a large number of species, and each one that is added can be either on the far left or far right of the already-added ones. One way to model it is to have a large number of slots, such that the starting species is in the middle and if you added all species boards to left and right there would still be enough slots to put them in.
+
+The way to do this is to have the SpeciesBoards be in a stack, where you can add new ones at the front or end. 
+But there is still a need for a Stack that has empty slots in it. For example, in TtR you have 5 train cards that can be drawn. When one is drawn, before it is refilled, we wouldn't want the cards to slide around--there's still a slot there. One way would be to have each slot be a stack, but then you can't index them easily (without a new notion of a type of state to have). So the answer is probably a "hold" in a spot of a stack. Some stacks don't have holds; some leave holds in place when cards are removed. That's down to how they are defined. Perhaps another property, on a stack, including its length.
