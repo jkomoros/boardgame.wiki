@@ -72,6 +72,8 @@ Conjunction expressions:
 
 Logic expressions are implemented as Structs in Go with Evalute methods, but they also can be serialized to JSON and evaluated in an engine in JS.
 
+_TODO: the hardest illegal method I know so far is PlaceTrainkLink_
+
 #Moves engine
 
 It seems like it makes sense to have moves not be generic code but also an expression that can be evaluated. That makes it easy to port to JS client-side, and also makes it much easier to rigorously reason about what moves do to various ACL'd properties.
