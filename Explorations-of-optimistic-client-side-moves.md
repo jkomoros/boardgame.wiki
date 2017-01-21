@@ -63,7 +63,7 @@ Basic set up:
 
 Property expressions take a string to evaluate against the state, and return an int, float, string, bool, or stack. There are also constant expressions. Property expressions might be "gameMaster.currentPlayer", or "player[0].cards.length". If the ACL of the given property is not enough to definitively say, the expression returns MAYBE.
 
-Stack equality: Contains, DoesNotContain. (How to have this be for the component but also for dynamic state on component?)
+Stack equality: Contains, DoesNotContain. (How to have this be for the component but also for dynamic state on component?). Also, CountEqual where it counts up the number of items in the Stack that match the Equality property. Necessary for TtR "are three locomotives showing? then clear all cards"
 
 Conjunction expressions:
 * AND - all must be true
