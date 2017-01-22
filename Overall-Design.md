@@ -91,7 +91,9 @@ Components have static state, and dynamic state. Static state never changes even
 
 A *Stack* is an ordered subset of a Deck. It consists of a reference to the deck it is a subset of, an then an ordered list of integers indexing into that deck. Every deck is split up into 1 or more Stacks, which collectively include each item in the deck, with no card in multiple stacks. This is an important invariant to maintain.
 
-_TODO: do stacks have a cap property (how many items they can have? It seems like there are lots of places where we'd have a ton of "stacks" where each has one slot. For example, the five slots of train cards on the board in TtR, or again in TtR whether or not each train slot on the map on routes is occupied, and by which component._
+Stacks can grow from 0 items to up to the size of the deck they are associated with (due to invariant). A common action is adding a component to the front or end of the stack, or removing the first or last component in a stack. Stacks, by their nature, have no gaps between items--if you remove an item from the middle, the remaining items' indexes all decrease by one. Some stacks have a "Cap", which determines the maximum number of components they may have an any time. For example, some stacks may have 0 or 1 items. Other stacks may have up to only 5 items.
+
+There is also a notion of a FixedLengthStack. These are stacks that, instead of being a stack with a flexible number of items and no gaps between items, have a fixed length of slots. Not all slots need to be filled. Removing an item from a slot in a FixedLengthStack does not change the indexes of the remaining items. FixedLengthStacks are useful when there are a number of similar slots that it still makes sense to be able to loop through easily. A few examples are the 5 public train cards in Ticket to Ride, and the slots for train cars for each route between two cities in Ticket to Ride.
 
 _TODO: are they any scenarios I can think of where a card is in multiple stacks?_
 
