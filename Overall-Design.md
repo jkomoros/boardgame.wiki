@@ -14,6 +14,16 @@ The other UserStates are all the same type of object, with the same properties a
 
 _TODO: is everything a top-level property, or do we need nested states (eek!). If we can't just have top-level properties, things get very hard. Look at the TtR as a survey._
 
+The types of state properties that are supported:
+
+* Int
+* Bool
+* Float
+* String
+* Stack
+* IntSlice
+* StackMap - a map[string]Stack, for indexing into a large number of stacks
+
 #Hidden information
 
 The server can see the full canonical state representing the current game--it must. However, there is often information that a given user may see that others may not. For example, if a user has cards in their hand, that player can see precisely which cards they have, and in which order they are arranged, but other players can only see how many cards that player holds in their hand.
