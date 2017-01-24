@@ -123,6 +123,8 @@ Each Stack is owned by precisely one UserState object. Many stacks are owned by 
 
 In addition to Stacks that are owned directly by a userState, there are also NamedStackCollections, which are effectively a map[string]Stack. These are useful for when there are a large number of named stacks (like connections between cities in TtR).
 
+We also have a notion of Colors and Palettes. A palette is effectively just a Deck where the components ("colors") are just strings. And a palette is like a Stack, but for colors. This is useful for enumerations or properties where we want to make sure it's only one of an enumerated constant.
+
 _TODO: is there a case where the static state of a component would be invisible but the dynamic would be visible, or vice versa? Like a game where players change the orientation of cards in their hands to signal a state to other players without revealing which card it is_
 
 # Client-side architecture
