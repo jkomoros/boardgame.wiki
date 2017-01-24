@@ -81,3 +81,37 @@ type UserState interface {
 
 http://tinystruggles.com/2015/08/29/golang-code-reuse.html
 http://jmoiron.net/blog/idiomatic-code-reuse-in-go/
+
+
+```
+
+type Deck []Component
+
+type Stack interface {
+  Len() int
+  ItemAt(index int) Component
+}
+
+type stackImpl struct {
+  deck *Deck
+  indexes []int
+}
+
+type Component interface {
+ Type() string
+ Values() interface{}
+}
+
+type MyUserState struct {
+  MyStack stackImpl
+} 
+
+func NewMyUserState() *MyUserState {
+  return &MyUserState{
+    MyStack : stackImpl{
+      deck : ComponentChest[CONTRACT_CARDS]
+    }
+  }
+}
+
+```
