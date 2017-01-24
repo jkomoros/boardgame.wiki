@@ -46,3 +46,7 @@ func (c *Component) String(prop name) string {
 }
 
 ```
+
+## Other crazy idea
+
+What if we heavily relied on Go Generate. You define different types of components in a config file, and then receivers that assume that it exists. And then you call go generate and we create all of those configged components for you.
