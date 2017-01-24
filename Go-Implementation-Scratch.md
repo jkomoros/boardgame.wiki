@@ -120,17 +120,17 @@ func NewMyUserState() *MyUserState {
 
 At a high level, implementing a new game consists of:
 
-1) Formalizing the component list
-2) Formalizing the shape of GameMaster and all player states (the properties and stacks they have)
-3) Enumerating all of the possible Moves, including the Legal() and Apply(), where Apply() in particular relies on modifications only by well-tested Stack manipulation and transfer code.
-4) Writing the client-side view logic that takes a state and renders it with all of the correct assets and locations
-5) Writing the logic to tie to client-side views that will propose a specific move
+1. Formalizing the component list
+2. Formalizing the shape of GameMaster and all player states (the properties and stacks they have)
+3. Enumerating all of the possible Moves, including the Legal() and Apply(), where Apply() in particular relies on modifications only by well-tested Stack manipulation and transfer code.
+4. Writing the client-side view logic that takes a state and renders it with all of the correct assets and locations
+5. Writing the logic to tie to client-side views that will propose a specific move
 
 And everything else is hopefully done for you.
 
 This implies:
 
-1) complex logic, like component moves from one stack to another, rely on heavily-tested logic and don't need to be reimplemented
-2) Duplicating logic (especially Move.Apply() and Move.Legal() is easy on server and client; it need be composed and tested only once. 
-3) Logic to persist to database is generalized as long as someone writes States and Moves according to the limitations
-4) Much of the mundane machinery (e.g. checking for moves made, transporting moves to client, applying them to local state, which drives animations and view changes, handling user inputs, storing things in a service worker, dealing with flaky networks, e-mailing absent players)
+1. complex logic, like component moves from one stack to another, rely on heavily-tested logic and don't need to be reimplemented
+2. Duplicating logic (especially Move.Apply() and Move.Legal() is easy on server and client; it need be composed and tested only once. 
+3. Logic to persist to database is generalized as long as someone writes States and Moves according to the limitations
+4. Much of the mundane machinery (e.g. checking for moves made, transporting moves to client, applying them to local state, which drives animations and view changes, handling user inputs, storing things in a service worker, dealing with flaky networks, e-mailing absent players)
