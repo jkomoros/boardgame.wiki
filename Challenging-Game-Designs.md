@@ -61,3 +61,7 @@ But there is still a need for a Stack that has empty slots in it. For example, i
 #Innovation Melding
 
 Innovation has the notion of "melding" a stack of played Innovation cards, left, right, up (and down?). The direction of meld is semantically very important. It doesn't apply to a Component (i.e. DynamicProperty) so much as it applies to a Stack (which don't have such properties).  One benefit is that there are only 5 possible stacks per user and they are all known ahead of time, so we could cheat and have a purpleStackMeld = <'color'>. But it implies that we'd need another array state of properties so we could have one per stack. It's probably just an IntSlice, so maybe we're already set.
+
+#Kill Dr. Lucky Turn Order
+
+The turn order of Kill Dr. Lucky is very erratic and depends upon which room Dr. Lucky moves to. Any logic that simply goes around the players round robin style would be defeated, although a pretty easy FixUp move is to advance Dr Lucky, then another FixUp to see who should be set to currentPLayer next.
