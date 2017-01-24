@@ -78,3 +78,6 @@ type UserState interface {
   String(name string) string 
 }
 ```
+
+http://tinystruggles.com/2015/08/29/golang-code-reuse.html
+http://jmoiron.net/blog/idiomatic-code-reuse-in-go/
