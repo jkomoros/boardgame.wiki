@@ -15,6 +15,10 @@ Likely the easiest way is to create a notion of a UserGroup that lists a set of 
 
 Dark Moon has the notion of various dice (which are components), which can be either in the general pool, or hidden behind the player screen. This is an example of a component that has dynamic state (which side is showing) that needs to be hidden to other players.
 
+## Clue's board configuration
+
+Many games have only light configuration, or configuration that can be easily modeled as stacks. The Clue board, however, has many bits of information to encode: the logical extent of rooms, where the doors are, which spaces are not in rooms, which rooms have a secret passage. Some of this could be modeled with a really big Stack for all spaces (where many are not legal) and a UseSecretPassage move that only works for a characters if they're in one of two rooms. Still, it's a lot of state to encode.
+
 ## Ticket To Ride Contract Rejection Phase
 
 This is not particular to Ticket to Ride, but the use case demonstrates it. Much of Ticket To Ride proceeds in orderly turns, where only one user may make a move at a time. However, at the very beginning of the game, users are given three contract cards, and they may reject up to two of them. The order in which they do this is not set; they may do it in any order, before signaling they are OK to proceed. 
