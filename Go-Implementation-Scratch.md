@@ -196,6 +196,7 @@ type Component interface {
   Prop(name string) {}interface
 }
 
+//An example of a concrete type of Component specific to this game
 type ContractCard struct {
   FromCity string
   ToCity string
