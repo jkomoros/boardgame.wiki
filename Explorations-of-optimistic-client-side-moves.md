@@ -72,6 +72,8 @@ Conjunction expressions:
 
 Logic expressions are implemented as Structs in Go with Evalute methods, but they also can be serialized to JSON and evaluated in an engine in JS.
 
+_TODO: Figure out how to generate error strings _
+
 _TODO: the hardest illegal method I know so far is PlaceTrainkLink_
 
 #Moves engine
