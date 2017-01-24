@@ -32,3 +32,17 @@ chest = ComponentChest{
   },
 }
 ```
+
+Crazy exploration
+
+```
+//... but then what's the point of Component if it's just convenience wrappers around a struct?
+type Component struct {
+  storage interface{}
+}
+
+func (c *Component) String(prop name) string {
+  //Use reflection to find the field called "prop" in struct
+}
+
+```
