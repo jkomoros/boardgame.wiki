@@ -111,6 +111,8 @@ Moves are required to move a card from stack to another, or to move a card in or
 
 Each Stack is owned by precisely one UserState object. Many stacks are owned by GameState (user 0). The UserState object determines the visibility policy for the stack--most of the most interesting policies apply to stacks in particular. That visibility policy applies to both static and dynamic state together.
 
+In addition to Stacks that are owned directly by a userState, there are also NamedStackCollections, which are effectively a map[string]Stack. These are useful for when there are a large number of named stacks (like connections between cities in TtR).
+
 _TODO: is there a case where the static state of a component would be invisible but the dynamic would be visible, or vice versa? Like a game where players change the orientation of cards in their hands to signal a state to other players without revealing which card it is_
 
 # Client-side architecture
