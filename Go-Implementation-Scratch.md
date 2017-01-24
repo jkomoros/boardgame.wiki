@@ -135,3 +135,26 @@ This implies:
 3. Common sub-sets of IsLegal calculations, like IsCurrentPlayer are easy to reuse
 3. Logic to persist to database is generalized as long as someone writes States and Moves according to the limitations
 4. Much of the mundane machinery (e.g. checking for moves made, transporting moves to client, applying them to local state, which drives animations and view changes, handling user inputs, storing things in a service worker, dealing with flaky networks, e-mailing absent players)
+
+
+```
+type UserState interface {
+ Marshal() []byte
+ UnMarshall([]byte)
+}
+
+type Stack interface {
+  //All components in this Stack must have the given type
+  ComponentType() string
+  Len() int
+  ItemAt(index int) Component
+  RemoveItemAt(index int) Component
+  InsertItemAt(index int) Component
+}
+
+type Component interface {
+  Type() string
+  //Returns a struct with the underlying values
+  Values() interface{}
+}
+```
