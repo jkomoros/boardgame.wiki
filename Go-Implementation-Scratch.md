@@ -237,4 +237,22 @@ type ComponentChest interface {
   Len() int
 }
 
+//AssetRecords point to where information about the visual asset is that shows this component. This information is not semantic, only necessary for views, but it is sufficiently necessary that it is factored out.
+type AssetRecord struct {
+  //url of the asset, e.g. "contract-card/01.png"
+  Asset string
+ /// Actually, this shoudl be factored out; there should be a DeckAsset and then a secret SpecificAsset that isn't known unless the asset ID is.
+  BackAsset string
+ //TODO: some way to have different assets for different DynamicStates.
+  Height int
+  Width int
+}
+
+type AssetManager interface {
+  BaseAssetRecord(DeckIndex int) *AssetRecord
+  AssetRecord(DeckIndex int, Index int) *AssetRecord
+}
+
+//TODO: how do we globally config where ComponentChest and AssetManager are? I guess they're configured at init time into the global coordinator?
+
 ```
