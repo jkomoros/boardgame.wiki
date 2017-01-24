@@ -74,6 +74,8 @@ Logic expressions are implemented as Structs in Go with Evalute methods, but the
 
 _TODO: Figure out how to generate error strings _
 
+Logic need not just State object, but also a referenced to a bag of properties (basically the fields of the proposed Move). Those are the "arguments" to know if a given move is legal.
+
 _TODO: the hardest illegal method I know so far is PlaceTrainkLink_
 
 #Moves engine
