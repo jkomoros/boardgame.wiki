@@ -224,4 +224,17 @@ func ContractCardStack(components []Component) []ContractCard {
   //So that you can access their other properties.
 }
 
+type Deck interface {
+  //The index of the deck in ComponentChest
+  Index() int
+  Len() int
+  ComponentAt(index int) Component
+}
+
+//Maybe we should have strings as keys for component chests, and decks. That would allow us to also call into properties on a ComponentChest, so people could grab the direct one if they wanted (how often would they do that?)
+type ComponentChest interface {
+  Deck(index int) Deck
+  Len() int
+}
+
 ```
