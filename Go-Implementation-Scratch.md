@@ -61,3 +61,20 @@ It seems like every crazy idea I'm coming up with is working around Go's type sy
 The components config is likely just a big json blob anyway. The library user could define their config object in JSON then define the hierarchy of components that it's expected to parse into as their main way of wiring up the various components in the ComponentChest. Similarly, the canonical representation of a State is a json blob anyway,so you'd define your State hierarchy once, too.
 
 Which methods are actually useful to share across implementations? There aren't TOO many, and many of them are interfaces. 
+
+```
+type GameState interface {
+  NumPlayers() int
+  State(player int) UserState 
+}
+
+type UserState interface {
+  //Ints returns all string keys that will return an int property
+  Ints() []string
+  Floats() []string
+  Strings() []string
+  Int(name string) int
+  Float(name string) float
+  String(name string) string 
+}
+```
