@@ -228,6 +228,8 @@ _TODO: do we have move logic locally or just plop in a whole new state object ea
 
 #Go implementation patterns
 
+See the [Go Implementation Scratch](https://github.com/jkomoros/boardgame/wiki/Go-Implementation-Scratch) page
+
 # Implementation steps
 
 1) Implement the very basic interfaces
