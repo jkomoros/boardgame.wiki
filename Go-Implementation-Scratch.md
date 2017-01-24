@@ -55,3 +55,9 @@ What if we heavily relied on Go Generate. You define different types of componen
 ## Thoughts
 
 It seems like every crazy idea I'm coming up with is working around Go's type system. Ultimately every project will have its own base types that follow generic conventions, with only some helpers that come from the shared library. Maybe a better goal is a toolkit that you can fork to create your own library by modifying all of the examples. 
+
+## Relying on json package?
+
+The components config is likely just a big json blob anyway. The library user could define their config object in JSON then define the hierarchy of components that it's expected to parse into as their main way of wiring up the various components in the ComponentChest. Similarly, the canonical representation of a State is a json blob anyway,so you'd define your State hierarchy once, too.
+
+Which methods are actually useful to share across implementations? There aren't TOO many, and many of them are interfaces. 
