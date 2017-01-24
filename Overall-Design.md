@@ -105,6 +105,8 @@ Stacks can grow from 0 items to up to the size of the deck they are associated w
 
 There is also a notion of a FixedLengthStack. These are stacks that, instead of being a stack with a flexible number of items and no gaps between items, have a fixed length of slots. Not all slots need to be filled. Removing an item from a slot in a FixedLengthStack does not change the indexes of the remaining items. FixedLengthStacks are useful when there are a number of similar slots that it still makes sense to be able to loop through easily. A few examples are the 5 public train cards in Ticket to Ride, and the slots for train cars for each route between two cities in Ticket to Ride.
 
+There's also a notion of SingleStack -- a Stack that has 0 or 1 items (that is, a variable Stack with cap == 1). It's merely a convenience so you don't have to index into the property, it just returns either the item in the stack or nil.
+
 _TODO: are they any scenarios I can think of where a card is in multiple stacks?_
 
 For example, you might have a deck with a large collection of cards, some of which are not used for this game (perhaps because not enough players are playing). You'd have a number of stacks: 
