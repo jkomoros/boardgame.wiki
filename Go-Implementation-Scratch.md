@@ -132,5 +132,6 @@ This implies:
 
 1. complex logic, like component moves from one stack to another, rely on heavily-tested logic and don't need to be reimplemented
 2. Duplicating logic (especially Move.Apply() and Move.Legal() is easy on server and client; it need be composed and tested only once. 
+3. Common sub-sets of IsLegal calculations, like IsCurrentPlayer are easy to reuse
 3. Logic to persist to database is generalized as long as someone writes States and Moves according to the limitations
 4. Much of the mundane machinery (e.g. checking for moves made, transporting moves to client, applying them to local state, which drives animations and view changes, handling user inputs, storing things in a service worker, dealing with flaky networks, e-mailing absent players)
