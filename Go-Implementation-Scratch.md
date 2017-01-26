@@ -114,6 +114,10 @@ func (s *State) JSON() []byte {
   //Returns a JSON blob where each State's output of JSON() is saved
 }
 
+func (s *State) CurrentPlayer() int {
+  //Asks delegate which property in state (presumably somewhere in GameMasterState) is CurrentPlayer
+}
+
 func (s *State) LoadJSON(json []byte) {
   //TODO: would we actually want a global method to create a new State object from JSON?
   //Delegates to s.Delegate to ask it to figure out which structs to instantiate to inflate the given JSON
