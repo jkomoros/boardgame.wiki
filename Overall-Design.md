@@ -100,6 +100,7 @@ Decks have a stable reference ordering that does not ever change during the life
 
 Components have static state, and dynamic state. Static state never changes even across different runs of the game--for example, it's the information that is encoded into the printing on the card (e.g. attack value, color, etc). Dynamic state is properties of the component that can change throughout the game. For example, in some games the way you orient the card (horizontal or vertical) is semantically relevant, and thus would be encoded as dynamic state on that card. Dice are another example where the static state encodes the values on the various faces, and the dynamic state would encode which face is currently up.
 
+_TODO: Component dynamic state is part of the semantic state, so we need to find a way to store it in the State object. _
 
 A *Stack* is an ordered subset of a Deck. It consists of a reference to the deck it is a subset of, an then an ordered list of integers indexing into that deck. Every deck is split up into 1 or more Stacks, which collectively include each item in the deck, with no card in multiple stacks. This is an important invariant to maintain.
 
