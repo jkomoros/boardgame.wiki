@@ -2,6 +2,25 @@ A scratch of how the go implementation of the ideas in Overall Design might go.
 
 # Main implementation sketch
 
+The boardgame package provides the following:
+
+* A series of concrete structs to represent and manipulate key concepts, like Structs
+* Interface definitions to interact with those structs and other key methods
+* Helper methods to do common operations in the cases where logic must be implemented outside of the package
+* A server-in-a-box that takes configuration and runs a server to those specifications
+
+The goal is that the user of the package, when creating a new board game, should only have to:
+
+1. Define the UserStates that contain all of the game state
+1. Define the Moves that may mutate the state, including FixUp moves
+  1. Define the logic trees that take a proposed move and a game state and determine if the move is legal
+  1. Define the mutations on state to apply if the move is legal
+1. Define client-side view rendering code that takes a GameState and renders the view
+1. Define the client-side logic that determines where in the views to attach event handlers that will be how the user proposes moves when they are useful
+1. If animations are desired, write the client-side logic to animate state from one place to another, possibly by relying on client-side helper libraries
+
+In particular, the Move{Legal,Apply} logic should only have to be defined once to run everything cohesively both on server and client.
+
 ```
 
 // ******** boardgame/main.go *******
