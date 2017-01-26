@@ -95,6 +95,8 @@ type AssetManager interface {
 
 //TODO: how do we globally config where ComponentChest and AssetManager are? I guess they're configured at init time into the global coordinator?
 
+//TODO: sketch out how State, UserState, and Move interfaces are wired up. They need a JSON() method
+
 //****** mygame.go *******
 
 func ContractCardStack(components []Component) []ContractCard {
