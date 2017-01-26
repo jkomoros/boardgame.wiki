@@ -163,6 +163,8 @@ type Component interface {
 
 ```
 
+// ******** boardgame/main.go *******
+
 type Stack struct {
   //The index into the ComponentChest for the deck this comes from; the "type" of the stack's members
   DeckIndex int
@@ -196,32 +198,9 @@ type Component interface {
   Prop(name string) {}interface
 }
 
-//An example of a concrete type of Component specific to this game
-type ContractCard struct {
-  FromCity string
-  ToCity string
-  Value int
-}
-
-func (c *ContractCard) Props() []string {
-  //A helper for you to implement the Prop interface. Uses struct/tag based reflection on the given struct.
-  //If you care about performance, you'd implement this custom, e.g. return []string["FromCity", "ToCity", "Value"]
-  return componentPropsHelper(c)
-}
-
-func (c *ContractCard) Prop(name string) {}interface {
-  return componentPropHelper(c, name)
-}
-
 //A top-level helper function to make it easier to cast properties to the expected type
 func IntProp(propValue {}interface) int {
  //Cast to int or panic
-}
-
-func ContractCardStack(components []Component) []ContractCard {
-  //If you're constantly iterating over reified components, you might write a converter like this
-  //that takes a slice of generic components and returns a slice where they're all cast to the specific type
-  //So that you can access their other properties.
 }
 
 type Deck interface {
@@ -254,5 +233,31 @@ type AssetManager interface {
 }
 
 //TODO: how do we globally config where ComponentChest and AssetManager are? I guess they're configured at init time into the global coordinator?
+
+//****** mygame.go *******
+
+func ContractCardStack(components []Component) []ContractCard {
+  //If you're constantly iterating over reified components, you might write a converter like this
+  //that takes a slice of generic components and returns a slice where they're all cast to the specific type
+  //So that you can access their other properties.
+}
+
+//An example of a concrete type of Component specific to this game
+type ContractCard struct {
+  FromCity string
+  ToCity string
+  Value int
+}
+
+func (c *ContractCard) Props() []string {
+  //A helper for you to implement the Prop interface. Uses struct/tag based reflection on the given struct.
+  //If you care about performance, you'd implement this custom, e.g. return []string["FromCity", "ToCity", "Value"]
+  return componentPropsHelper(c)
+}
+
+func (c *ContractCard) Prop(name string) {}interface {
+  return componentPropHelper(c, name)
+}
+
 
 ```
