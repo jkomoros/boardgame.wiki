@@ -1,5 +1,109 @@
 A scratch of how the go implementation of the ideas in Overall Design might go.
 
+# Main implementation sketch
+
+```
+
+// ******** boardgame/main.go *******
+
+type Stack struct {
+  //The index into the ComponentChest for the deck this comes from; the "type" of the stack's members
+  DeckIndex int
+  //The indexes into the given Deck
+  Indexes []int
+}
+
+//One example stack manipulation method. Before a component is allowed to be inserted, we verify that its DeckIndex matches the type of the stack.
+func (s *Stack) InsertComponentAt(c Component, index int) {
+  //Implementation
+}
+
+func (s *Stack) ComponentAt(index int) Component {
+  //Gets the real component at the given index, by indexing into ComponentChest
+}
+
+func (s *Stack) Len() int {
+  //Impl
+}
+
+func (s *Stack) Components() []Component {
+  //Gets all components referred to in the stack right now.
+}
+
+type Component interface {
+  // Which deck this component comes from (making sure it's legal to put in a given Stack
+  DeckIndex() int
+  //In some of the generic methods in the library we'll want to get at various properties. This interface verifies
+  //that we have a way to do that as a fallback. In many cases inside of routines you'd cast up to concrete type you know it is for convenience.
+  Props() []string
+  Prop(name string) {}interface
+}
+
+//A top-level helper function to make it easier to cast properties to the expected type
+func IntProp(propValue {}interface) int {
+ //Cast to int or panic
+}
+
+type Deck interface {
+  //The index of the deck in ComponentChest
+  Index() int
+  Len() int
+  ComponentAt(index int) Component
+}
+
+//Maybe we should have strings as keys for component chests, and decks. That would allow us to also call into properties on a ComponentChest, so people could grab the direct one if they wanted (how often would they do that?)
+type ComponentChest interface {
+  Deck(index int) Deck
+  Len() int
+}
+
+//AssetRecords point to where information about the visual asset is that shows this component. This information is not semantic, only necessary for views, but it is sufficiently necessary that it is factored out.
+type AssetRecord struct {
+  //url of the asset, e.g. "contract-card/01.png"
+  Asset string
+ /// Actually, this shoudl be factored out; there should be a DeckAsset and then a secret SpecificAsset that isn't known unless the asset ID is.
+  BackAsset string
+ //TODO: some way to have different assets for different DynamicStates.
+  Height int
+  Width int
+}
+
+type AssetManager interface {
+  BaseAssetRecord(DeckIndex int) *AssetRecord
+  AssetRecord(DeckIndex int, Index int) *AssetRecord
+}
+
+//TODO: how do we globally config where ComponentChest and AssetManager are? I guess they're configured at init time into the global coordinator?
+
+//****** mygame.go *******
+
+func ContractCardStack(components []Component) []ContractCard {
+  //If you're constantly iterating over reified components, you might write a converter like this
+  //that takes a slice of generic components and returns a slice where they're all cast to the specific type
+  //So that you can access their other properties.
+}
+
+//An example of a concrete type of Component specific to this game
+type ContractCard struct {
+  FromCity string
+  ToCity string
+  Value int
+}
+
+func (c *ContractCard) Props() []string {
+  //A helper for you to implement the Prop interface. Uses struct/tag based reflection on the given struct.
+  //If you care about performance, you'd implement this custom, e.g. return []string["FromCity", "ToCity", "Value"]
+  return componentPropsHelper(c)
+}
+
+func (c *ContractCard) Prop(name string) {}interface {
+  return componentPropHelper(c, name)
+}
+
+
+```
+
+# Previous explorations
 ```
 
 type Component []Deck
@@ -159,105 +263,3 @@ type Component interface {
 }
 ```
 
-##After sleeping on it
-
-```
-
-// ******** boardgame/main.go *******
-
-type Stack struct {
-  //The index into the ComponentChest for the deck this comes from; the "type" of the stack's members
-  DeckIndex int
-  //The indexes into the given Deck
-  Indexes []int
-}
-
-//One example stack manipulation method. Before a component is allowed to be inserted, we verify that its DeckIndex matches the type of the stack.
-func (s *Stack) InsertComponentAt(c Component, index int) {
-  //Implementation
-}
-
-func (s *Stack) ComponentAt(index int) Component {
-  //Gets the real component at the given index, by indexing into ComponentChest
-}
-
-func (s *Stack) Len() int {
-  //Impl
-}
-
-func (s *Stack) Components() []Component {
-  //Gets all components referred to in the stack right now.
-}
-
-type Component interface {
-  // Which deck this component comes from (making sure it's legal to put in a given Stack
-  DeckIndex() int
-  //In some of the generic methods in the library we'll want to get at various properties. This interface verifies
-  //that we have a way to do that as a fallback. In many cases inside of routines you'd cast up to concrete type you know it is for convenience.
-  Props() []string
-  Prop(name string) {}interface
-}
-
-//A top-level helper function to make it easier to cast properties to the expected type
-func IntProp(propValue {}interface) int {
- //Cast to int or panic
-}
-
-type Deck interface {
-  //The index of the deck in ComponentChest
-  Index() int
-  Len() int
-  ComponentAt(index int) Component
-}
-
-//Maybe we should have strings as keys for component chests, and decks. That would allow us to also call into properties on a ComponentChest, so people could grab the direct one if they wanted (how often would they do that?)
-type ComponentChest interface {
-  Deck(index int) Deck
-  Len() int
-}
-
-//AssetRecords point to where information about the visual asset is that shows this component. This information is not semantic, only necessary for views, but it is sufficiently necessary that it is factored out.
-type AssetRecord struct {
-  //url of the asset, e.g. "contract-card/01.png"
-  Asset string
- /// Actually, this shoudl be factored out; there should be a DeckAsset and then a secret SpecificAsset that isn't known unless the asset ID is.
-  BackAsset string
- //TODO: some way to have different assets for different DynamicStates.
-  Height int
-  Width int
-}
-
-type AssetManager interface {
-  BaseAssetRecord(DeckIndex int) *AssetRecord
-  AssetRecord(DeckIndex int, Index int) *AssetRecord
-}
-
-//TODO: how do we globally config where ComponentChest and AssetManager are? I guess they're configured at init time into the global coordinator?
-
-//****** mygame.go *******
-
-func ContractCardStack(components []Component) []ContractCard {
-  //If you're constantly iterating over reified components, you might write a converter like this
-  //that takes a slice of generic components and returns a slice where they're all cast to the specific type
-  //So that you can access their other properties.
-}
-
-//An example of a concrete type of Component specific to this game
-type ContractCard struct {
-  FromCity string
-  ToCity string
-  Value int
-}
-
-func (c *ContractCard) Props() []string {
-  //A helper for you to implement the Prop interface. Uses struct/tag based reflection on the given struct.
-  //If you care about performance, you'd implement this custom, e.g. return []string["FromCity", "ToCity", "Value"]
-  return componentPropsHelper(c)
-}
-
-func (c *ContractCard) Prop(name string) {}interface {
-  return componentPropHelper(c, name)
-}
-
-
-```
