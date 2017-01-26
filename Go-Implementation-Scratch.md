@@ -50,13 +50,17 @@ func (s *Stack) Components() []Component {
   //Gets all components referred to in the stack right now.
 }
 
-type Component interface {
-  // Which deck this component comes from (making sure it's legal to put in a given Stack
-  DeckIndex() int
-  //In some of the generic methods in the library we'll want to get at various properties. This interface verifies
+type EnumerableProperties interface {
+    //In some of the generic methods in the library we'll want to get at various properties. This interface verifies
   //that we have a way to do that as a fallback. In many cases inside of routines you'd cast up to concrete type you know it is for convenience.
   Props() []string
   Prop(name string) {}interface
+}
+
+type Component interface {
+  // Which deck this component comes from (making sure it's legal to put in a given Stack
+  DeckIndex() int
+  EnumerableProperties
 }
 
 //A top-level helper function to make it easier to cast properties to the expected type
@@ -119,9 +123,7 @@ type UserState interface {
   //0 is GameMaster, and then from there all other players, 1-indexed.
   PlayerIndex() int 
   JSON() []byte
-  //TODO: pop this out into a EnumerableProperties interface that this and Component embed
-  Props() []string
-  Prop(name string) {}interface
+  EnumerableProperties
 }
 
 //TODO: sketch out Move interfaces are wired up. They need a JSON() method
