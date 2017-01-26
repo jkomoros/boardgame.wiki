@@ -4,7 +4,7 @@ A scratch of how the go implementation of the ideas in Overall Design might go.
 
 The boardgame package provides the following:
 
-* A series of concrete structs to represent and manipulate key concepts, like Structs
+* A series of concrete structs to represent and manipulate key concepts, like Stacks
 * Interface definitions to interact with those structs and other key methods
 * Helper methods to do common operations in the cases where logic must be implemented outside of the package
 * A server-in-a-box that takes configuration and runs a server to those specifications
