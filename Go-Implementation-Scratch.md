@@ -100,8 +100,19 @@ type State struct {
   Version int
   //Which version of the move/state schema for this game was active when this was saved. Hopefully helps at least flag when schema transitions are necessary later
   Schema int
+  //The Delegate is a StateDelegate that knows how to do certain things, like LoadJSON()
+  Delegate *StateDelegate
   //Where all semantic state is actually stored. Index 0 is GameMaster, all others are player states.
   States []UserState
+}
+
+func (s *State) JSON() []byte {
+  //Returns a JSON blob where each State's output of JSON() is saved
+}
+
+func (s *State) LoadJSON(json []byte) {
+  //TODO: would we actually want a global method to create a new State object from JSON?
+  //Delegates to s.Delegate to ask it to figure out which structs to instantiate to inflate the given JSON
 }
 
 //TODO: sketch out how UserState, and Move interfaces are wired up. They need a JSON() method
