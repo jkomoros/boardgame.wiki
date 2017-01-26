@@ -95,7 +95,16 @@ type AssetManager interface {
 
 //TODO: how do we globally config where ComponentChest and AssetManager are? I guess they're configured at init time into the global coordinator?
 
-//TODO: sketch out how State, UserState, and Move interfaces are wired up. They need a JSON() method
+type State struct {
+  //Each time a move is applied, the version increments.
+  Version int
+  //Which version of the move/state schema for this game was active when this was saved. Hopefully helps at least flag when schema transitions are necessary later
+  Schema int
+  //Where all semantic state is actually stored. Index 0 is GameMaster, all others are player states.
+  States []UserState
+}
+
+//TODO: sketch out how UserState, and Move interfaces are wired up. They need a JSON() method
 
 //****** mygame.go *******
 
