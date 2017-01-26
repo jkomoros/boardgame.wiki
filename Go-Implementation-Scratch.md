@@ -115,7 +115,16 @@ func (s *State) LoadJSON(json []byte) {
   //Delegates to s.Delegate to ask it to figure out which structs to instantiate to inflate the given JSON
 }
 
-//TODO: sketch out how UserState, and Move interfaces are wired up. They need a JSON() method
+type UserState interface {
+  //0 is GameMaster, and then from there all other players, 1-indexed.
+  PlayerIndex() int 
+  JSON() []byte
+  //TODO: pop this out into a EnumerableProperties interface that this and Component embed
+  Props() []string
+  Prop(name string) {}interface
+}
+
+//TODO: sketch out Move interfaces are wired up. They need a JSON() method
 
 //****** mygame.go *******
 
