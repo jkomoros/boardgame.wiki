@@ -122,3 +122,11 @@ func (c *ContractCard) Prop(name string) {}interface {
 
 
 ```
+
+#Persistence
+
+The library handles persistence to a database, so as long as everyone only mutates things via defined Moves, everything should be consistent.
+
+One approach would have been that every move has its own distinct table in the database. This would require some kind of struct tagging, which could be challenging.
+
+Another approach is to just have a generic notion of a Move and State, that stores a JSON blob. Each Move/State knows how to produce a JSON blob, and inflate from a JSON blob, anyway, so we can rely on that. That means that the logic to handle changed schema has to be done on top of that, but in practice that would have been true anyway even if we stored everything the "right" way in the database. And further, we never need to search for specific properties within a Move or State, all we need is a handle to the right version.
