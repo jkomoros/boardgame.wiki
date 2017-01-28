@@ -78,6 +78,8 @@ Logic need not just State object, but also a referenced to a bag of properties (
 
 _TODO: the hardest illegal method I know so far is PlaceTrainkLink_
 
+_TODO: explore carnivores being able to attack other animals in evolution, that seems pretty complicated_
+
 #Moves engine
 
 It seems like it makes sense to have moves not be generic code but also an expression that can be evaluated. That makes it easy to port to JS client-side, and also makes it much easier to rigorously reason about what moves do to various ACL'd properties.
