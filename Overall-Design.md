@@ -90,7 +90,7 @@ _TODO: are components/stacks actually a sub-class of a more general items/sets, 
 
 _TODO: is the main board a component, or is it just assumed to exist?_
 
-Components can be comprehensively enumerated before the game even begins, often in a way that is always the same across games. (There are odd exceptions, like Cards Against Humanity custom cards.)
+Components can be comprehensively enumerated before the game even begins, often in a way that is always the same across all games of the same type. (There are odd exceptions, like Cards Against Humanity custom cards.)
 
 _Note: the terminology for components is often inspired directly by language applicable to cards, because those exercise all of the interesting properties of components. The terminology can be a bit confusing when applied to non-card components._
 
