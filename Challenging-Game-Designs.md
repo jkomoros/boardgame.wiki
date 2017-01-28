@@ -65,3 +65,7 @@ Innovation has the notion of "melding" a stack of played Innovation cards, left,
 #Kill Dr. Lucky Turn Order
 
 The turn order of Kill Dr. Lucky is very erratic and depends upon which room Dr. Lucky moves to. Any logic that simply goes around the players round robin style would be defeated, although a pretty easy FixUp move is to advance Dr Lucky, then another FixUp to see who should be set to currentPLayer next.
+
+#Concept
+
+Concept may have two people giving clues, and they can use all of the tokens and place them--not just in a square, but semantically on top of a precise part of the square (or really anywhere on the map). Also, the text proposals of the answer from guessers are part of the state. The clue-givers can say "Yes" to specific proposals to show they're on the right track. And presumably the matching whether the end-user got the proposal right factors out punctuation etc when deciding if it's a match
