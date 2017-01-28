@@ -58,6 +58,8 @@ In Evolution: Climate, players can have a large number of species, and each one 
 The way to do this is to have the SpeciesBoards be in a stack, where you can add new ones at the front or end. 
 But there is still a need for a Stack that has empty slots in it. For example, in TtR you have 5 train cards that can be drawn. When one is drawn, before it is refilled, we wouldn't want the cards to slide around--there's still a slot there. One way would be to have each slot be a stack, but then you can't index them easily (without a new notion of a type of state to have). So the answer is probably a "hold" in a spot of a stack. Some stacks don't have holds; some leave holds in place when cards are removed. That's down to how they are defined. Perhaps another property, on a stack, including its length.
 
+We'll use a normal Stack for species boards in Evolution. However, those variable slots all need to store 0-4 trait cards. I guess those are a DynamicProperty that is a Stack on the Species Card component.
+
 #Innovation Melding
 
 Innovation has the notion of "melding" a stack of played Innovation cards, left, right, up (and down?). The direction of meld is semantically very important. It doesn't apply to a Component (i.e. DynamicProperty) so much as it applies to a Stack (which don't have such properties).  One benefit is that there are only 5 possible stacks per user and they are all known ahead of time, so we could cheat and have a purpleStackMeld = <'color'>. But it implies that we'd need another array state of properties so we could have one per stack. It's probably just an IntSlice, so maybe we're already set.
