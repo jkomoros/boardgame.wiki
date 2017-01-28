@@ -114,7 +114,7 @@ _TODO: are they any scenarios I can think of where a card is in multiple stacks?
 
 For example, you might have a deck with a large collection of cards, some of which are not used for this game (perhaps because not enough players are playing). You'd have a number of stacks: 
 
-1. The stack of unused cards. These would never come into play in this card.
+1. The stack of unused cards. These would never come into play in this game.
 1. The draw stack
 1. The discard stack
 1. The cards held in each player's hand, as a Stack in that UserState
