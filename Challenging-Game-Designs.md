@@ -71,3 +71,9 @@ The turn order of Kill Dr. Lucky is very erratic and depends upon which room Dr.
 #Concept
 
 Concept may have two people giving clues, and they can use all of the tokens and place them--not just in a square, but semantically on top of a precise part of the square (or really anywhere on the map). Also, the text proposals of the answer from guessers are part of the state. The clue-givers can say "Yes" to specific proposals to show they're on the right track. And presumably the matching whether the end-user got the proposal right factors out punctuation etc when deciding if it's a match
+
+#Hanabi
+
+In Hanabi, for cards in a player's hand that are hidden to the group, some semantically relevant state is what each *other* player currently thinks that card is. At a certain point, the rest of the group will come to be nearly certain about what card it is, but even then *technically* they don't know.
+
+This seems kind of like Species cards with Trait cards, where people conceptually put a "vote" token on the card that is hidden to them.
