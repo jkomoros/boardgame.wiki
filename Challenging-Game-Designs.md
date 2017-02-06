@@ -77,3 +77,9 @@ Concept may have two people giving clues, and they can use all of the tokens and
 In Hanabi, for cards in a player's hand that are hidden to the group, some semantically relevant state is what each *other* player currently thinks that card is. At a certain point, the rest of the group will come to be nearly certain about what card it is, but even then *technically* they don't know.
 
 This seems kind of like Species cards with Trait cards, where people conceptually put a "vote" token on the card that is hidden to them.
+
+#Evolution:Climate trait viewability
+
+When you play a trait card on a species, the trait card is hidden until after that part of the round is over. That implies an ACL for that trait that is different for different cards in that stack, and also changes depending on the round.
+
+The easiest way to model it is to have a TraitCardsToPlay stack that is moved over to PlayedTraitCards after that part of the round is over.
