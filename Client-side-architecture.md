@@ -50,3 +50,5 @@ Now you can just do `polymer build` from here.
 
 Server is given the path to the mygame/webapp directory. If it's in release mode, it will serve everything simply from bundled/. If it's not, it will serve things from /webapp.
 
+In boardgame/server/webapp, we have a full app that works (just doesn't do very much, with a stub game-view).
+
