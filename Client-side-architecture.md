@@ -42,8 +42,11 @@ When you create a new boardgame, you:
 1. Create mygame/server/webapp/game-src, which is where you will create all of your game-views
 1. Copy mygame/server/webapp/polymer.json from boardgame/server/webapp/polymer.json . All of the paths were relative, so it doesn't require any modification.
 1. Copy mygame/server/webapp/bower.json from boardgame/server/webapp/bower.json . This file is, at that moment, fully sufficient. As you add more bower dependencies, you'll obviously modify the copy.
+1. Copy mygame/server/webapp/index.html from boardgame/server/webapp/index.html. It shouldn't need any modification.
 1. Create a symlink from mygame/server/webapp/src to boardgame/server/webapp/src
 1. _Do whatever command you do to fetch the dependencies for bower given bower.json_
 
 Now you can just do `polymer build` from here.
+
+Server is given the path to the mygame/webapp directory. If it's in release mode, it will serve everything simply from bundled/. If it's not, it will serve things from /webapp.
 
