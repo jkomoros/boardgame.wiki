@@ -8,4 +8,6 @@ The vast majority of views and elements are just in the normal place in boardgam
 
 static/game/* punches through to the other folder, hosted in nameofgame/webapp/* . The components in this folder all have a double-upward import path for other imports that are not elements in that folder. So instead of "../../other-component/other-component.html", they import "../../../other-component/other-component.html". If they want to import other views specific to this game, they only need the normal import. 
 
+_Where is the polymer.json held?_
+
 
