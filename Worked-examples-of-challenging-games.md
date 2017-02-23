@@ -63,3 +63,33 @@ type UserState struct {
   UnusedVoteTokens GrowableStack("VoteTokens")
 }
 ```
+
+##Secret Hitler
+```
+`{GroupNonFascist: PolicyLen}`
+//Note: in games where hitler can't see other fascists, hitler wouldn't be in this list.
+GroupFascist []int
+
+type GameState struct {
+  UnusedPlacards GrowableStack("Placards", 2)
+
+  PlayedLiberalPolicies GrowableStack("Policies", 5)
+  PlayedFascistPolicies GrowableStack("Policies", 5)
+  
+  FailedGovernmentCounter int
+
+  `{GroupAll: PolicyLen}`
+  PolicyDrawStack
+  PolicyDiscardStack
+}
+
+type UserState struct {
+  `{GroupNonFascist: PolicyZeroValue, GroupSelf: PolicyVisible}`
+  RoleCard GrowableStack("RoleCard", 1)
+  `{GroupNonFascist: PolicyZeroValue, GroupSelf: PolicyVisible}`
+  MembershipCard GrowableStack("MembershipCard", 1)
+  //Could be Chancellor Placard, or President Placard, or nil
+  Placard GrowableStack("Placards", 1)
+}
+
+```
