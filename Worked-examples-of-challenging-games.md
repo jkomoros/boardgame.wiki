@@ -4,7 +4,11 @@ This page is for worked examples of the state and policy objects necessary for v
 
 ```
 type GameState struct {
+  //The count on the clock
   Round int
+  
+  //Whether we're in the round where we all guess from one of the numPlayer hypothesis or not.
+  FinalRound bool
   UsedVoteTokens GrowableStack("VoteTokens")
   UnusedCrowTokens GrowableStack("Crows")
   UsedCrowTokens GrowableStack("Crows")
@@ -32,12 +36,16 @@ type UserState struct {
   GhostHand GrowableStack("ClueCards", 7)
   //Cards that we've been given by the ghost this round as clues
   ClueCards GrowableStack("ClueCards")
+  //Whether the ClueCard has been given this round. Once this is true for all players (who don't have all three cards captured) then we're in the count down phase.
+  ClueCardGiven bool 
+  
   Color color
   ClairvoancyScore int
   //During normal rounds, the card in the track (e.g. Person, Weapon, Room) that we've voted on. In the final round, which track we've voted on
   Vote int
   //The tokens from OTHER players who have voted for or against our Guess
   OtherVoteTokens GrowableStack("VoteTokens")
+  //CapturedCards are when we correctly guessed our card. When all three are captured, we just wait for other players to catch up.
   CapturedPersonCard GrowableStack("LargeCards", 1)
   CapturedRoomCard GrowableStack("LargeCards", 1)
   CapturedWeaponCard GrowableStack("LargeCards", 1)
