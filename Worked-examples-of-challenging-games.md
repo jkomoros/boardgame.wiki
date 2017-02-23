@@ -14,10 +14,7 @@ type GameState struct {
   `{GroupGuesser: PolicyZeroValue}`
   UnusedCrowTokens GrowableStack("Crows")
   UsedCrowTokens GrowableStack("Crows")
-  `{GroupGuesser: PolicyZeroValue}`
-  AnswerPersonCards SizedStack("AnswerCards", numPlayers) 
-  AnswerRoomCards SizedStack("AnswerCards", numPlayers)
-  AnswerWeaponCards SizedStack("AnswerCards", numPlayers)
+
 
   `{GroupAll: PolicyLen}`
   UnusedAnswerCards GrowableStack("AnswerCards")
@@ -61,6 +58,12 @@ type UserState struct {
   CapturedRoomCard GrowableStack("LargeCards", 1)
   CapturedWeaponCard GrowableStack("LargeCards", 1)
   UnusedVoteTokens GrowableStack("VoteTokens")
+
+  //The cards the ghost is trying to get this user to guess.
+  `{GroupGuesser: PolicyZeroValue}`
+  AnswerPersonCard SizedStack("AnswerCards",1) 
+  AnswerRoomCard SizedStack("AnswerCards", 1)
+  AnswerWeaponCard SizedStack("AnswerCards", 1)
 }
 ```
 
