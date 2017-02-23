@@ -3,6 +3,7 @@ This page is for worked examples of the state and policy objects necessary for v
 ## Mysterium
 
 ```
+
 type GameState struct {
   //The count on the clock
   Round int
@@ -10,12 +11,18 @@ type GameState struct {
   //Whether we're in the round where we all guess from one of the numPlayer hypothesis or not.
   FinalRound bool
   UsedVoteTokens GrowableStack("VoteTokens")
+  `{GroupGuesser: PolicyZeroValue}`
   UnusedCrowTokens GrowableStack("Crows")
   UsedCrowTokens GrowableStack("Crows")
-  AnswerPersonCards SizedStack("AnswerCards", numPlayers)
+  `{GroupGuesser: PolicyZeroValue}`
+  AnswerPersonCards SizedStack("AnswerCards", numPlayers) 
   AnswerRoomCards SizedStack("AnswerCards", numPlayers)
   AnswerWeaponCards SizedStack("AnswerCards", numPlayers)
+
+  `{GroupAll: PolicyLen}`
   UnusedAnswerCards GrowableStack("AnswerCards")
+
+  `{GroupAll: PolicyZeroValue, GroupGhost: PolicyLen}`
   ClueCardDraw GrowableStack("ClueCards")
   ClueCardsDiscard GrowableStack("ClueCards") 
 
@@ -33,6 +40,7 @@ type GameState struct {
 type UserState struct {
   IsGhost bool
   //Hand of clue cards that we're considering, if we're the ghost.
+  `{GroupGuesser: PolicyZeroVAlue}`
   GhostHand GrowableStack("ClueCards", 7)
   //Cards that we've been given by the ghost this round as clues
   ClueCards GrowableStack("ClueCards")
@@ -43,6 +51,9 @@ type UserState struct {
   ClairvoancyScore int
   //During normal rounds, the card in the track (e.g. Person, Weapon, Room) that we've voted on. In the final round, which track we've voted on
   Vote int
+  //Where the final vote goes before we reveal everyone's vote.
+  `{GroupOther: PolicyZeroValue}`
+  FinalHiddenVote int
   //The tokens from OTHER players who have voted for or against our Guess
   OtherVoteTokens GrowableStack("VoteTokens")
   //CapturedCards are when we correctly guessed our card. When all three are captured, we just wait for other players to catch up.
