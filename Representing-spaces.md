@@ -13,3 +13,15 @@ Another way to think about board spaces is as piles of stacks. In the Pass game,
 Perhaps that implies that a Spaces is a special type of Stack with GrowableStacks inside. 
 
 2-D regions are an orthogonal thing to think through with all of this. As long as there's a finite number of spaces, then they can be represented as a SizedStack, where there's some implied mapping function from some dimensional space down into the single dimension. That mapping function can be encapsulated, especially for 2D boards, with a RangedEnum, which happens to capture the number of dimensions. This is convenient, ecause RangedEnums work with Graphs well, and also because they can convert to and from that function. This implies the solution to issue #602 where stacks can have an Enum associated with them to get that mapping function.
+
+## New thoughts 
+
+Boards need to do a few things:
+1. Make it easy to print out in a way that positions tokens clienside
+2. Make it easy to check the space index that a given player's token is in to see if it conflicts with other tokens
+3. Make it easy to index into to check e.g. connectedness of various types between different spaces (e.g. in chutes and ladders, or simply checkers)
+4. Make it easy to check if a token may be moved to a space (e.g. model "only one item" or "only two items", "no more than one item of each color", "if empty any token, but if not empty then up to 5 tokens of the same color")
+
+One (bad) way to do this would be to just have an int property on each component, encoding its logical space. For example, some games like Mysterium use a physical component moving along a dial to represent a counter, which in practice is often easier to model simply as an integer counter and that's it. 
+
+One of the inescapable things is that often the index of the space the component is in is most relevant, to index into a Graph for e.g. connectedness, or to compare to another component's index in perhaps a different logical stack. But other times you want to be able to check all of the items at one logical space "what are the components already in this space" or "list all of the components that are no more than one space away from <SPACE_INDEX> given this connectedness graph".
