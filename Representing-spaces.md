@@ -26,6 +26,14 @@ One (bad) way to do this would be to just have an int property on each component
 
 One of the inescapable things is that often the index of the space the component is in is most relevant, to index into a Graph for e.g. connectedness, or to compare to another component's index in perhaps a different logical stack. But other times you want to be able to check all of the items at one logical space "what are the components already in this space" or "list all of the components that are no more than one space away from <SPACE_INDEX> given this connectedness graph".
 
+One desirable property is that the various predicates/constraints (e.g. "only one token max" and "only tokens of unique colors") should be easy to express and combine in normal configurations.
+
 If you have only one board, then when it comes time to fetch the current player's component to move it, you have to know where to look for it to find it. 
 
 In games like Monroe in the Games private repo, where multiple different player's components may be in any given space, we have each player have their own private stack and then have a computed property that returns the index of the space that the item is currently in, which is really the property that's used most often.
+
+The maximally complex version is a Board where each player has multiple tokens, GameState also has some tokens, and each space can have more than 1 token in it according to some predicate logic.
+
+It seems like the answer is something about having a Board with a predicate logic (perhaps configured on game delegate, and configured via struct tags) that runs as a final step in the "Legal" logic and can error before that. And then create some helpers that make it easy to write ComputedPlayerProperties for the index of the player's token in a given board.
+
+See issue #736
